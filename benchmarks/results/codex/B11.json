@@ -1,0 +1,244 @@
+{
+  "mission": {
+    "id": "50e4e5dabca041b0",
+    "title": "平方上界误猜",
+    "root": 13,
+    "stopped": 0,
+    "adapter": "replay",
+    "proposal": {
+      "route": "counterexample",
+      "review": "prune",
+      "tactic": "decide",
+      "parts": []
+    },
+    "budget": 16,
+    "spent": 3
+  },
+  "claims": [
+    {
+      "id": 13,
+      "mission": "50e4e5dabca041b0",
+      "expr": "n * n <= n + 1",
+      "status": "blocked",
+      "cert": null
+    }
+  ],
+  "routes": [
+    {
+      "id": 14,
+      "parent": 13,
+      "kind": "counterexample",
+      "status": "pruned",
+      "children": []
+    },
+    {
+      "id": 15,
+      "parent": 13,
+      "kind": "direct",
+      "status": "pruned",
+      "children": []
+    }
+  ],
+  "tasks": [
+    {
+      "id": 37,
+      "mission": "50e4e5dabca041b0",
+      "claim": 13,
+      "stage": "plan",
+      "route": 0,
+      "status": "completed",
+      "priority": 1.0,
+      "token": null,
+      "expiry": null,
+      "tries": 1
+    },
+    {
+      "id": 38,
+      "mission": "50e4e5dabca041b0",
+      "claim": 13,
+      "stage": "review",
+      "route": 14,
+      "status": "completed",
+      "priority": 3.0,
+      "token": null,
+      "expiry": null,
+      "tries": 1
+    },
+    {
+      "id": 39,
+      "mission": "50e4e5dabca041b0",
+      "claim": 13,
+      "stage": "review",
+      "route": 15,
+      "status": "completed",
+      "priority": 3.0,
+      "token": null,
+      "expiry": null,
+      "tries": 1
+    }
+  ],
+  "attempts": [
+    {
+      "token": "09374df2068043c09ef88ec3f653822e",
+      "task": 37,
+      "start": 1796220140.3656156,
+      "end": 1796220140.3722353,
+      "result": "completed",
+      "detail": "{\"route\": \"counterexample\"}",
+      "usage": "unknown"
+    },
+    {
+      "token": "548a540516ac4cd4a6b3b8718a8870b3",
+      "task": 38,
+      "start": 1796220140.374197,
+      "end": 1796220140.3808453,
+      "result": "completed",
+      "detail": "{\"review\": \"prune\"}",
+      "usage": "unknown"
+    },
+    {
+      "token": "45276663cb1d4de49f3b1b81feb701e3",
+      "task": 39,
+      "start": 1796220140.383393,
+      "end": 1796220140.388911,
+      "result": "completed",
+      "detail": "{\"review\": \"prune\"}",
+      "usage": "unknown"
+    }
+  ],
+  "events": [
+    {
+      "seq": 216,
+      "mission": "50e4e5dabca041b0",
+      "time": 1796220140.3639908,
+      "kind": "claim.open",
+      "payload": "{\"claim\": 13, \"expr\": \"n * n <= n + 1\"}"
+    },
+    {
+      "seq": 217,
+      "mission": "50e4e5dabca041b0",
+      "time": 1796220140.3640497,
+      "kind": "queued",
+      "payload": "{\"task\": 37, \"claim\": 13, \"stage\": \"plan\"}"
+    },
+    {
+      "seq": 218,
+      "mission": "50e4e5dabca041b0",
+      "time": 1796220140.3640652,
+      "kind": "created",
+      "payload": "{\"root\": 13, \"budget\": 16, \"adapter\": \"replay\"}"
+    },
+    {
+      "seq": 219,
+      "mission": "50e4e5dabca041b0",
+      "time": 1796220140.3657866,
+      "kind": "leased",
+      "payload": "{\"task\": 37, \"token\": \"09374df2068043c09ef88ec3f653822e\"}"
+    },
+    {
+      "seq": 220,
+      "mission": "50e4e5dabca041b0",
+      "time": 1796220140.3658133,
+      "kind": "running",
+      "payload": "{\"task\": 37}"
+    },
+    {
+      "seq": 221,
+      "mission": "50e4e5dabca041b0",
+      "time": 1796220140.372287,
+      "kind": "completed",
+      "payload": "{\"task\": 37, \"status\": \"completed\", \"detail\": {\"route\": \"counterexample\"}}"
+    },
+    {
+      "seq": 222,
+      "mission": "50e4e5dabca041b0",
+      "time": 1796220140.3723857,
+      "kind": "route.proposed",
+      "payload": "{\"route\": 14, \"children\": []}"
+    },
+    {
+      "seq": 223,
+      "mission": "50e4e5dabca041b0",
+      "time": 1796220140.372423,
+      "kind": "queued",
+      "payload": "{\"task\": 38, \"claim\": 13, \"stage\": \"review\"}"
+    },
+    {
+      "seq": 224,
+      "mission": "50e4e5dabca041b0",
+      "time": 1796220140.37434,
+      "kind": "leased",
+      "payload": "{\"task\": 38, \"token\": \"548a540516ac4cd4a6b3b8718a8870b3\"}"
+    },
+    {
+      "seq": 225,
+      "mission": "50e4e5dabca041b0",
+      "time": 1796220140.3743796,
+      "kind": "running",
+      "payload": "{\"task\": 38}"
+    },
+    {
+      "seq": 226,
+      "mission": "50e4e5dabca041b0",
+      "time": 1796220140.3809426,
+      "kind": "completed",
+      "payload": "{\"task\": 38, \"status\": \"completed\", \"detail\": {\"review\": \"prune\"}}"
+    },
+    {
+      "seq": 227,
+      "mission": "50e4e5dabca041b0",
+      "time": 1796220140.3810372,
+      "kind": "route.pruned",
+      "payload": "{\"route\": 14}"
+    },
+    {
+      "seq": 228,
+      "mission": "50e4e5dabca041b0",
+      "time": 1796220140.3811884,
+      "kind": "route.proposed",
+      "payload": "{\"route\": 15, \"children\": []}"
+    },
+    {
+      "seq": 229,
+      "mission": "50e4e5dabca041b0",
+      "time": 1796220140.3812783,
+      "kind": "queued",
+      "payload": "{\"task\": 39, \"claim\": 13, \"stage\": \"review\"}"
+    },
+    {
+      "seq": 230,
+      "mission": "50e4e5dabca041b0",
+      "time": 1796220140.3836722,
+      "kind": "leased",
+      "payload": "{\"task\": 39, \"token\": \"45276663cb1d4de49f3b1b81feb701e3\"}"
+    },
+    {
+      "seq": 231,
+      "mission": "50e4e5dabca041b0",
+      "time": 1796220140.3837326,
+      "kind": "running",
+      "payload": "{\"task\": 39}"
+    },
+    {
+      "seq": 232,
+      "mission": "50e4e5dabca041b0",
+      "time": 1796220140.3889632,
+      "kind": "completed",
+      "payload": "{\"task\": 39, \"status\": \"completed\", \"detail\": {\"review\": \"prune\"}}"
+    },
+    {
+      "seq": 233,
+      "mission": "50e4e5dabca041b0",
+      "time": 1796220140.3890038,
+      "kind": "route.pruned",
+      "payload": "{\"route\": 15}"
+    },
+    {
+      "seq": 234,
+      "mission": "50e4e5dabca041b0",
+      "time": 1796220140.3890846,
+      "kind": "claim.blocked",
+      "payload": "{\"claim\": 13}"
+    }
+  ]
+}

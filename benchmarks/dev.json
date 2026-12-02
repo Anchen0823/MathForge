@@ -1,0 +1,62 @@
+[
+  {
+    "id": "B01",
+    "title": "加法零元",
+    "expression": "n + 0 == n"
+  },
+  {
+    "id": "B02",
+    "title": "乘法零元",
+    "expression": "0 * n == 0"
+  },
+  {
+    "id": "B03",
+    "title": "自然数后继",
+    "expression": "n < n + 1"
+  },
+  {
+    "id": "B04",
+    "title": "加法交换",
+    "expression": "3 + n == n + 3"
+  },
+  {
+    "id": "B05",
+    "title": "乘法交换",
+    "expression": "n * 7 == 7 * n"
+  },
+  {
+    "id": "B06",
+    "title": "截断减法",
+    "expression": "n - (n + 1) == 0"
+  },
+  {
+    "id": "B07",
+    "title": "偶数误猜",
+    "expression": "n + n == n"
+  },
+  {
+    "id": "B08",
+    "title": "两项合取",
+    "expression": "n + 0 == n and n < n + 1"
+  },
+  {
+    "id": "B09",
+    "title": "析取全序",
+    "expression": "n <= 2 or 2 < n"
+  },
+  {
+    "id": "B10",
+    "title": "乘法分配",
+    "expression": "n * (n + 1) == n * n + n"
+  },
+  {
+    "id": "B11",
+    "title": "平方上界误猜",
+    "expression": "n * n <= n + 1"
+  },
+  {
+    "id": "B12",
+    "title": "平方单调",
+    "expression": "n * n <= (n + 1) * (n + 1)"
+  }
+]
