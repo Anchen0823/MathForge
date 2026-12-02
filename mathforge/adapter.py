@@ -50,6 +50,27 @@ def object_schema(fields):
             "additionalProperties": False}
 
 
+def sketch(formula, deadline, stop):
+    fields = {**FIELDS, "parts":{"type":"array","items":FIELDS["tactic"]}}
+    children = [f.expression for f in formula.children()]
+    context = {"target":formula.target,"conjuncts":children,"methods":TACTICS}
+    prompt = ("Use no tools. Plan, critique, and propose a Lean proof for the frozen goal. "
+              "Choose split on a top-level conjunction, counterexample for a false target, "
+              "otherwise direct. Review whether to keep that ROUTE, including useful refutations. "
+              "Return a root tactic and one tactic per listed conjunct. Context: "+json.dumps(context))
+    result = request(prompt,object_schema(fields),min(deadline,time.monotonic()+240),stop)
+    if not isinstance(result,dict) or set(result)!=set(fields):
+        raise ValueError("invalid research sketch")
+    for field, values in ROLES.values():
+        if result[field] not in values:
+            raise ValueError("invalid sketch "+field)
+    if not isinstance(result["parts"],list) or len(result["parts"])!=len(children) or any(
+        not isinstance(t,str) or t not in TACTICS for t in result["parts"]
+    ):
+        raise ValueError("invalid sketch subproofs")
+    return result
+
+
 def propose(role, context, deadline, stop):
     field, values = ROLES[role]
     prompt = ("You are the " + role + " for a Lean 4 research mission. Use no tools. "

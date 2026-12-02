@@ -13,6 +13,7 @@ from .process import run
 PIN = "leanprover/lean4:v4.33.1"
 LEAN_COMMIT = "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
 ALLOW = frozenset({"propext", "Classical.choice", "Quot.sound"})
+LEAN_LIMITS = ["-j1", "-M2048", "-T200000"]
 TACTICS = {"rfl": "rfl", "simp": "simp", "omega": "omega", "decide": "decide",
            "commute_add": "exact Nat.add_comm _ _", "commute_mul": "exact Nat.mul_comm _ _",
            "simp_arith": "simp +arith", "simp_mul": "simp [Nat.mul_comm, Nat.mul_add, Nat.add_mul]",
@@ -90,8 +91,11 @@ def verify(expression, proof, deadline, stop=lambda: False):
                 if rc or LEAN_COMMIT not in version:
                     raise RuntimeError("missing or mismatched pinned Lean: " + version[:300])
             Path(tmp, "Proof.lean").write_text(code, encoding="utf-8")
-            rc, log = run(cmd + ["-M512", "-T200000", "Proof.lean"], tmp, deadline, stop, env=env)
+            rc, log = run(cmd + LEAN_LIMITS + ["Proof.lean"], tmp, deadline, stop, env=env)
             if rc:
+                if any(msg in log.lower() for msg in ("excessive memory consumption","out of memory",
+                                                       "maximum number of heartbeats","maximum heartbeats")):
+                    raise RuntimeError("Lean resource limit: " + log[:500])
                 if "Proof.lean:" not in log:
                     raise RuntimeError("Lean infrastructure failure: " + log[:500])
                 raise Rejected(log[:3000])
@@ -108,7 +112,7 @@ def verify(expression, proof, deadline, stop=lambda: False):
     return {"schema": 1, "status": "refuted" if "witness" in proof else "verified",
             "expression": formula.expression, "target": formula.target, "target_hash": digest(formula.target),
             "proof": proof, "source": code, "source_hash": digest(code), "toolchain": PIN,
-            "compiler": version.strip(), "git_commit": commit,
+            "compiler": version.strip(), "limits":LEAN_LIMITS, "git_commit": commit,
             "verifier_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
             "allowed_axioms": sorted(ALLOW),
             "axioms": axioms, "clean_runs": logs}

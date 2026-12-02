@@ -16,3 +16,5 @@ jobs:
         working-directory: lean
       - run: python -m pip install .
       - run: python -m unittest discover -s tests -v
+      - name: Recheck exported study against its original statement
+        run: python -m mathforge check-packet studies/successor-square --expression "(n + 1) * (n + 1) == 1 * n * n + 2 * n + 1"

@@ -9,7 +9,7 @@ from urllib.parse import urlsplit
 
 from .language import Formula
 from .process import run
-from .verify import LEAN_COMMIT, PIN, TACTICS
+from .verify import LEAN_COMMIT, LEAN_LIMITS, PIN, TACTICS
 
 
 def lean_query(code):
@@ -21,7 +21,7 @@ def lean_query(code):
         if rc or LEAN_COMMIT not in version:
             raise RuntimeError("pinned Lean unavailable")
         Path(tmp,"Inspect.lean").write_text("import Std\n"+code,encoding="utf8")
-        rc,log = run(cmd+["-M512","-T200000","Inspect.lean"],tmp,deadline)
+        rc,log = run(cmd+LEAN_LIMITS+["Inspect.lean"],tmp,deadline)
         return {"toolchain":PIN,"exit":rc,"log":log.strip()}
 
 

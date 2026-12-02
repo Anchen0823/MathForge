@@ -17,10 +17,12 @@ def decision(role, mission, formula, context, deadline, stop):
     if mode == "codex":
         return adapter.propose(role, {"goal": formula.expression, **context}, deadline, stop)
     root = Formula(context["root"])
-    if mode == "replay":
+    if mode in ("replay","codex-batch"):
         proposal = json.loads(mission["proposal"])
         if formula.expression == root.expression:
             return proposal[adapter.ROLES[role][0]]
+        if role == "planner":
+            return "counterexample" if formula.witness() is not None else "direct"
         if role == "prover":
             return proposal["parts"][[c.expression for c in root.children()].index(formula.expression)]
     if role == "planner":
@@ -40,6 +42,9 @@ def perform(store, t, deadline, stop):
     route = store.one("SELECT * FROM route WHERE id=?", t["route"]) if t["route"] else {}
     ctx = {"root": root, "route": route.get("kind")}
     if stage == "plan":
+        if m["adapter"] == "codex-batch" and json.loads(m["proposal"]) is None:
+            sketch = adapter.sketch(formula,deadline,stop)
+            return {"route":sketch["route"], "model_proposal":sketch}
         kind = decision("planner", m, formula, ctx, deadline, stop)
         if kind not in adapter.PLANS:
             raise ValueError("invalid route")
@@ -101,6 +106,8 @@ def propagate(store, mid):
 def apply(store, t, outcome):
     mid, cid = t["mission"], t["claim"]
     if t["stage"] == "plan":
+        if "model_proposal" in outcome:
+            store.db.execute("UPDATE mission SET proposal=? WHERE id=?",(json.dumps(outcome["model_proposal"]),mid))
         kind = outcome["route"]
         children = []
         if kind == "split":

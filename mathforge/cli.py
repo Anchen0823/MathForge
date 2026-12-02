@@ -22,7 +22,7 @@ def parser():
     create = commands.add_parser("mission").add_subparsers(dest="action",required=True).add_parser("create")
     create.add_argument("--file", required=True, type=Path)
     create.add_argument("--budget",type=int,default=32)
-    create.add_argument("--adapter",choices=["codex","local","direct"], default="local")
+    create.add_argument("--adapter",choices=["codex","codex-batch","local","direct"], default="local")
     find = commands.add_parser("search")
     find.add_argument("expression")
     commands.add_parser("lookup").add_argument("name")
