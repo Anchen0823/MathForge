@@ -1,0 +1,85 @@
+{
+  "adapter": "codex-cli",
+  "authentication": "ChatGPT",
+  "usage": "unknown",
+  "seconds": 129.98,
+  "prompt": "No tools. For each development research mission, act as planner (route), critic (keep/prune), and prover (tactic). Each expression is universally quantified over n : Nat. Always split a top-level conjunction into its parts and give one tactic per part. Otherwise give empty parts. Counterexample enumerates 0..63. Tactics are Lean 4 Std rfl/simp/omega/decide, Nat.add_comm, Nat.mul_comm, simp +arith, or simp with Nat.mul_comm, Nat.mul_add, Nat.add_mul. Use counterexample for false conjectures.\n[{\"id\": \"B01\", \"title\": \"加法零元\", \"expression\": \"n + 0 == n\"}, {\"id\": \"B02\", \"title\": \"乘法零元\", \"expression\": \"0 * n == 0\"}, {\"id\": \"B03\", \"title\": \"自然数后继\", \"expression\": \"n < n + 1\"}, {\"id\": \"B04\", \"title\": \"加法交换\", \"expression\": \"3 + n == n + 3\"}, {\"id\": \"B05\", \"title\": \"乘法交换\", \"expression\": \"n * 7 == 7 * n\"}, {\"id\": \"B06\", \"title\": \"截断减法\", \"expression\": \"n - (n + 1) == 0\"}, {\"id\": \"B07\", \"title\": \"偶数误猜\", \"expression\": \"n + n == n\"}, {\"id\": \"B08\", \"title\": \"两项合取\", \"expression\": \"n + 0 == n and n < n + 1\"}, {\"id\": \"B09\", \"title\": \"析取全序\", \"expression\": \"n <= 2 or 2 < n\"}, {\"id\": \"B10\", \"title\": \"乘法分配\", \"expression\": \"n * (n + 1) == n * n + n\"}, {\"id\": \"B11\", \"title\": \"平方上界误猜\", \"expression\": \"n * n <= n + 1\"}, {\"id\": \"B12\", \"title\": \"平方单调\", \"expression\": \"n * n <= (n + 1) * (n + 1)\"}]",
+  "set_hash": "bb3c406265a93f857adae470252e490b29be13c40443f7aca062296d5cd9478c",
+  "proposals": {
+    "B01": {
+      "route": "direct",
+      "review": "keep",
+      "tactic": "rfl",
+      "parts": []
+    },
+    "B02": {
+      "route": "direct",
+      "review": "keep",
+      "tactic": "simp",
+      "parts": []
+    },
+    "B03": {
+      "route": "direct",
+      "review": "keep",
+      "tactic": "omega",
+      "parts": []
+    },
+    "B04": {
+      "route": "direct",
+      "review": "keep",
+      "tactic": "commute_add",
+      "parts": []
+    },
+    "B05": {
+      "route": "direct",
+      "review": "keep",
+      "tactic": "commute_mul",
+      "parts": []
+    },
+    "B06": {
+      "route": "direct",
+      "review": "keep",
+      "tactic": "omega",
+      "parts": []
+    },
+    "B07": {
+      "route": "counterexample",
+      "review": "prune",
+      "tactic": "decide",
+      "parts": []
+    },
+    "B08": {
+      "route": "split",
+      "review": "keep",
+      "tactic": "omega",
+      "parts": [
+        "rfl",
+        "omega"
+      ]
+    },
+    "B09": {
+      "route": "direct",
+      "review": "keep",
+      "tactic": "omega",
+      "parts": []
+    },
+    "B10": {
+      "route": "direct",
+      "review": "keep",
+      "tactic": "simp_mul",
+      "parts": []
+    },
+    "B11": {
+      "route": "counterexample",
+      "review": "prune",
+      "tactic": "decide",
+      "parts": []
+    },
+    "B12": {
+      "route": "direct",
+      "review": "keep",
+      "tactic": "simp_mul",
+      "parts": []
+    }
+  }
+}
