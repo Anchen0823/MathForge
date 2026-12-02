@@ -31,6 +31,33 @@ def lookup(ident):
     return lean_query("#check "+ident)
 
 
+def find_lemmas(query,limit=12):
+    """Search declaration lines in the pinned public sources. #check resolves names separately."""
+    if not isinstance(query,str) or not 1 <= len(query.strip()) <= 96 or not 1 <= limit <= 100:
+        raise ValueError("expected search text and a limit in 1..100")
+    with tempfile.TemporaryDirectory() as tmp:
+        rc,prefix = run(["elan","run",PIN,"lean","--print-prefix"],tmp,time.monotonic()+20)
+    if rc:
+        raise RuntimeError("unable to locate pinned Lean sources")
+    root = Path(prefix.strip())/"src"/"lean"
+    if not (root/"Init").is_dir():
+        raise RuntimeError("Lean source tree unavailable")
+    declaration = re.compile(r"(?:^|\s)(?:theorem|lemma)\s+([^\s(:]+)")
+    words = query.casefold().split()
+    hits = []
+    for module in ("Init","Std"):
+        for path in sorted((root/module).rglob("*.lean")):
+            for line,text in enumerate(path.read_text(encoding="utf8").splitlines(),1):
+                match = declaration.search(text)
+                if match and all(w in text.casefold() for w in words):
+                    rel = path.relative_to(root).as_posix()
+                    hits.append({"name":match[1],"module":rel,"line":line,"excerpt":text.strip(),
+                                 "url":f"https://github.com/leanprover/lean4/blob/{LEAN_COMMIT}/src/{rel}#L{line}"})
+                    if len(hits) == limit:
+                        return hits
+    return hits
+
+
 def inspect_goal(expression,tactic=None):
     target = Formula(expression).target
     if tactic is not None and tactic not in TACTICS:

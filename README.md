@@ -45,6 +45,10 @@ python -m mathforge run ID --max-wall-time 1800 --max-workers 1
 
 可选 Mathlib 由 lean/lakefile.toml 固定。本轮运行只需要工具链自带的 Std。
 
+可选库烟测使用 Mathlib 的正指数幂映射单射定理。已有相应 Lake 缓存时运行 `python -m benchmarks.mathlib_smoke --packages PATH_TO_LAKE_PACKAGES --out workspace/mathlib-smoke.json`。脚本校验各公共依赖 Git 修订，并在两个新的目录编译。首次配置可在 lean 目录运行 `lake update` 和 `lake exe cache get Mathlib/Data/Nat/Basic.lean`。本机已验证缓存的编译器、直接导入模块哈希及公理报告见 benchmarks/results/mathlib-smoke.json。
+
+使用 `--adapter codex-batch` 可在一次订阅请求中取得分解、审查与候选策略，数据库保存结构化响应。子命题、桥接和根目标仍分别验证。公开的一次完整在线实验见 studies/codex-conjunction。
+
 ## 复验与开发
 
 ```sh

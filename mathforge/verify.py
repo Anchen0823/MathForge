@@ -108,7 +108,10 @@ def verify(expression, proof, deadline, stop=lambda: False):
         commit = subprocess.check_output(["git", "-c", "safe.directory="+repo.as_posix(), "rev-parse", "HEAD"], cwd=repo,
                                          stderr=subprocess.DEVNULL, timeout=3, text=True).strip()
     except (OSError, subprocess.SubprocessError):
-        commit = None
+        try:
+            from ._revision import COMMIT as commit
+        except ImportError:
+            commit = None
     return {"schema": 1, "status": "refuted" if "witness" in proof else "verified",
             "expression": formula.expression, "target": formula.target, "target_hash": digest(formula.target),
             "proof": proof, "source": code, "source_hash": digest(code), "toolchain": PIN,

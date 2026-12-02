@@ -31,3 +31,9 @@ python -m benchmarks.ablate --workspace workspace/new-ablation --out workspace/a
 ```
 
 原始配对结果及事件见 [ablation.json](../benchmarks/results/ablation.json)。
+
+## 后续恢复与保留集
+
+B12 在独立追加 8 步额度后又领取 3 次任务，grind 通过两次干净编译，累计 19 步。该次实验使用更新的策略与预算，原表继续记录 16 步截止时的状态。[恢复记录](../benchmarks/results/B12-followup.json)
+
+冻结的 holdout-v1.json 有 18 个不同题面。生成种子为 2026120247，UTF-8 / LF 的 SHA-256 为 5507acbc23eb02d5818319850e153bdd9ecaf020129a520eb0ad28c13ab4d927。仅检查了输入语法、唯一性和开发题面交集。后续独立评测可将该文件传给 benchmarks.run 的 --tasks 参数，或显式调用 benchmarks.collect 生成与题集哈希绑定的模型候选。

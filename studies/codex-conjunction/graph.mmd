@@ -1,0 +1,9 @@
+flowchart TD
+  C1["n + 0 == n and n < n + 1 (verified)"]
+  C2["n + 0 == n (verified)"]
+  C3["n < n + 1 (verified)"]
+  C1 --> R1{"split (closed)"}
+  R1 --> C2
+  R1 --> C3
+  C2 --> R2{"direct (closed)"}
+  C3 --> R3{"direct (closed)"}

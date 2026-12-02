@@ -11,7 +11,7 @@ from .archive import check, check_packet, export
 from .report import graph, markdown, status
 from .research import library, priority, reopen, submit
 from .store import Store
-from .tools import cite, conjecture, inspect_goal, lookup
+from .tools import cite, conjecture, find_lemmas, inspect_goal, lookup
 
 
 def parser():
@@ -26,6 +26,9 @@ def parser():
     find = commands.add_parser("search")
     find.add_argument("expression")
     commands.add_parser("lookup").add_argument("name")
+    matches = commands.add_parser("find-lemma")
+    matches.add_argument("query")
+    matches.add_argument("--limit",type=int,default=12)
     probe = commands.add_parser("inspect-goal")
     probe.add_argument("expression")
     probe.add_argument("--tactic")
@@ -55,7 +58,9 @@ def parser():
         if name == "reopen":
             cmd.add_argument("route",type=int)
         if name == "import-proof":
-            cmd.add_argument("--file",type=Path,required=True)
+            group = cmd.add_mutually_exclusive_group(required=True)
+            group.add_argument("--file",type=Path)
+            group.add_argument("--certificate",type=Path)
             cmd.add_argument("--claim",type=int)
         if name == "resume":
             cmd.add_argument("--extra-budget",type=int,default=0)
@@ -77,6 +82,8 @@ def dispatch(store, a):
         return list(library(store,a.expression))
     if cmd == "lookup":
         return lookup(a.name)
+    if cmd == "find-lemma":
+        return find_lemmas(a.query,a.limit)
     if cmd == "inspect-goal":
         return inspect_goal(a.expression,a.tactic)
     if cmd == "cite":
@@ -93,7 +100,15 @@ def dispatch(store, a):
     if cmd == "reopen":
         reopen(store,a.id,a.route)
     if cmd == "import-proof":
-        submit(store,a.id,a.claim or s["mission"]["root"],json.loads(a.file.read_text(encoding="utf-8-sig")),"operator")
+        cid = a.claim or s["mission"]["root"]
+        if a.certificate:
+            old = json.loads(a.certificate.read_text(encoding="utf-8-sig"))
+            target = store.one("SELECT expr FROM claim WHERE mission=? AND id=?",a.id,cid)
+            checked = check(target["expr"],old,time.monotonic()+60)
+            proof, origin = checked["proof"], "certificate:"+checked["source_hash"]
+        else:
+            proof, origin = json.loads(a.file.read_text(encoding="utf-8-sig")), "operator"
+        submit(store,a.id,cid,proof,origin)
     if cmd == "stop":
         store.control(a.id,True)
     if cmd in ("resume","run"):

@@ -18,3 +18,7 @@ jobs:
       - run: python -m unittest discover -s tests -v
       - name: Recheck exported study against its original statement
         run: python -m mathforge check-packet studies/successor-square --expression "(n + 1) * (n + 1) == 1 * n * n + 2 * n + 1"
+      - name: Check installed wheel provenance and bundled workbench
+        working-directory: ${{ runner.temp }}
+        run: |
+          python -c "import pathlib, mathforge; from mathforge._revision import COMMIT; assert COMMIT == '${{ github.sha }}'; assert (pathlib.Path(mathforge.__file__).parent / 'static/app.js').is_file()"

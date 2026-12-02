@@ -1,0 +1,725 @@
+{
+  "mission": {
+    "id": "e80aaafb10a948d6",
+    "title": "Additive identity and strict successor",
+    "root": 1,
+    "stopped": 0,
+    "adapter": "codex-batch",
+    "proposal": {
+      "route": "split",
+      "review": "keep",
+      "tactic": "simp",
+      "parts": [
+        "rfl",
+        "omega"
+      ]
+    },
+    "budget": 32,
+    "spent": 9
+  },
+  "claims": [
+    {
+      "id": 1,
+      "mission": "e80aaafb10a948d6",
+      "expr": "n + 0 == n and n < n + 1",
+      "status": "verified",
+      "cert": {
+        "schema": 1,
+        "status": "verified",
+        "expression": "n + 0 == n and n < n + 1",
+        "target": "∀ n : Nat, (((n + (0 : Nat)) = n) ∧ (n < (n + (1 : Nat))))",
+        "target_hash": "b5cb6f34091f2038bdcf667147e46356d30bb50af208c62f30db56bdb2e51afc",
+        "proof": {
+          "parts": [
+            {
+              "tactic": "rfl"
+            },
+            {
+              "tactic": "omega"
+            }
+          ]
+        },
+        "source": "import Std\nset_option autoImplicit false\ntheorem result_0 : ∀ n : Nat, ((n + (0 : Nat)) = n) := by\n  intro n\n  rfl\ntheorem result_1 : ∀ n : Nat, (n < (n + (1 : Nat))) := by\n  intro n\n  omega\ntheorem result_bridge (h0 : ∀ n : Nat, ((n + (0 : Nat)) = n)) (h1 : ∀ n : Nat, (n < (n + (1 : Nat)))) : ∀ n : Nat, (((n + (0 : Nat)) = n) ∧ (n < (n + (1 : Nat)))) := fun n => ⟨h0 n, h1 n⟩\ntheorem result : ∀ n : Nat, (((n + (0 : Nat)) = n) ∧ (n < (n + (1 : Nat)))) := result_bridge result_0 result_1\nexample : ∀ n : Nat, (((n + (0 : Nat)) = n) ∧ (n < (n + (1 : Nat)))) := result\n#print axioms result\n",
+        "source_hash": "482a761cbc69c11e19824353742f1ca2f39ec735ddb302af336e757390775aa8",
+        "toolchain": "leanprover/lean4:v4.33.1",
+        "compiler": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+        "git_commit": "87a8205600badcbc282ad9df12d746cab0f2c245",
+        "verifier_sha256": "4691b8a148891891dbd344e6d9ddb320cdd6ff4d51bd9782361838fd24b4589a",
+        "allowed_axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "clean_runs": [
+          "'result' depends on axioms: [propext, Quot.sound]",
+          "'result' depends on axioms: [propext, Quot.sound]"
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "mission": "e80aaafb10a948d6",
+      "expr": "n + 0 == n",
+      "status": "verified",
+      "cert": {
+        "schema": 1,
+        "status": "verified",
+        "expression": "n + 0 == n",
+        "target": "∀ n : Nat, ((n + (0 : Nat)) = n)",
+        "target_hash": "31f9adb6beb115ff92166f12b71b06876eb72bff5d17e777eeb42bd823cd3c68",
+        "proof": {
+          "tactic": "rfl"
+        },
+        "source": "import Std\nset_option autoImplicit false\ntheorem result : ∀ n : Nat, ((n + (0 : Nat)) = n) := by\n  intro n\n  rfl\nexample : ∀ n : Nat, ((n + (0 : Nat)) = n) := result\n#print axioms result\n",
+        "source_hash": "e9547f6855c69128cef82dc52f20f0ce95601257c7bfe28e3553898c301e978b",
+        "toolchain": "leanprover/lean4:v4.33.1",
+        "compiler": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+        "git_commit": "87a8205600badcbc282ad9df12d746cab0f2c245",
+        "verifier_sha256": "4691b8a148891891dbd344e6d9ddb320cdd6ff4d51bd9782361838fd24b4589a",
+        "allowed_axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "axioms": [],
+        "clean_runs": [
+          "'result' does not depend on any axioms",
+          "'result' does not depend on any axioms"
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "mission": "e80aaafb10a948d6",
+      "expr": "n < n + 1",
+      "status": "verified",
+      "cert": {
+        "schema": 1,
+        "status": "verified",
+        "expression": "n < n + 1",
+        "target": "∀ n : Nat, (n < (n + (1 : Nat)))",
+        "target_hash": "2a1c69ce51f3d0def8de18c2573b1672cddf6624408b58c5f2ae97f6ac182b47",
+        "proof": {
+          "tactic": "omega"
+        },
+        "source": "import Std\nset_option autoImplicit false\ntheorem result : ∀ n : Nat, (n < (n + (1 : Nat))) := by\n  intro n\n  omega\nexample : ∀ n : Nat, (n < (n + (1 : Nat))) := result\n#print axioms result\n",
+        "source_hash": "58e12f0300fe0bc4b41067dd141e4e990d62eb49a883365adfbf7ee875fb9907",
+        "toolchain": "leanprover/lean4:v4.33.1",
+        "compiler": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+        "git_commit": "87a8205600badcbc282ad9df12d746cab0f2c245",
+        "verifier_sha256": "4691b8a148891891dbd344e6d9ddb320cdd6ff4d51bd9782361838fd24b4589a",
+        "allowed_axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "clean_runs": [
+          "'result' depends on axioms: [propext, Quot.sound]",
+          "'result' depends on axioms: [propext, Quot.sound]"
+        ]
+      }
+    }
+  ],
+  "routes": [
+    {
+      "id": 1,
+      "parent": 1,
+      "kind": "split",
+      "status": "closed",
+      "children": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": 2,
+      "parent": 2,
+      "kind": "direct",
+      "status": "closed",
+      "children": []
+    },
+    {
+      "id": 3,
+      "parent": 3,
+      "kind": "direct",
+      "status": "closed",
+      "children": []
+    }
+  ],
+  "tasks": [
+    {
+      "id": 1,
+      "mission": "e80aaafb10a948d6",
+      "claim": 1,
+      "stage": "plan",
+      "route": 0,
+      "status": "completed",
+      "priority": 1.0,
+      "token": null,
+      "expiry": null,
+      "tries": 1
+    },
+    {
+      "id": 2,
+      "mission": "e80aaafb10a948d6",
+      "claim": 2,
+      "stage": "plan",
+      "route": 0,
+      "status": "completed",
+      "priority": 1.0,
+      "token": null,
+      "expiry": null,
+      "tries": 1
+    },
+    {
+      "id": 3,
+      "mission": "e80aaafb10a948d6",
+      "claim": 3,
+      "stage": "plan",
+      "route": 0,
+      "status": "completed",
+      "priority": 1.0,
+      "token": null,
+      "expiry": null,
+      "tries": 1
+    },
+    {
+      "id": 4,
+      "mission": "e80aaafb10a948d6",
+      "claim": 1,
+      "stage": "review",
+      "route": 1,
+      "status": "completed",
+      "priority": 3.0,
+      "token": null,
+      "expiry": null,
+      "tries": 1
+    },
+    {
+      "id": 5,
+      "mission": "e80aaafb10a948d6",
+      "claim": 2,
+      "stage": "review",
+      "route": 2,
+      "status": "completed",
+      "priority": 3.0,
+      "token": null,
+      "expiry": null,
+      "tries": 1
+    },
+    {
+      "id": 6,
+      "mission": "e80aaafb10a948d6",
+      "claim": 3,
+      "stage": "review",
+      "route": 3,
+      "status": "completed",
+      "priority": 3.0,
+      "token": null,
+      "expiry": null,
+      "tries": 1
+    },
+    {
+      "id": 7,
+      "mission": "e80aaafb10a948d6",
+      "claim": 2,
+      "stage": "solve",
+      "route": 2,
+      "status": "completed",
+      "priority": 2.0,
+      "token": null,
+      "expiry": null,
+      "tries": 1
+    },
+    {
+      "id": 8,
+      "mission": "e80aaafb10a948d6",
+      "claim": 3,
+      "stage": "solve",
+      "route": 3,
+      "status": "completed",
+      "priority": 2.0,
+      "token": null,
+      "expiry": null,
+      "tries": 1
+    },
+    {
+      "id": 9,
+      "mission": "e80aaafb10a948d6",
+      "claim": 1,
+      "stage": "bridge",
+      "route": 1,
+      "status": "completed",
+      "priority": 4.0,
+      "token": null,
+      "expiry": null,
+      "tries": 1
+    }
+  ],
+  "attempts": [
+    {
+      "token": "5247705422c840529de6f4eafc9ea906",
+      "task": 1,
+      "start": 1796221968.7243989,
+      "end": 1796222088.4087918,
+      "result": "completed",
+      "detail": "{\"route\": \"split\", \"model_proposal\": {\"route\": \"split\", \"review\": \"keep\", \"tactic\": \"simp\", \"parts\": [\"rfl\", \"omega\"]}}",
+      "usage": "unknown",
+      "snapshot": "{\"claim\": {\"expr\": \"n + 0 == n and n < n + 1\", \"status\": \"open\"}, \"stage\": \"plan\", \"adapter\": \"codex-batch\", \"root\": 1, \"budget\": 32, \"spent_before\": 0, \"route\": 0, \"proposal\": null}"
+    },
+    {
+      "token": "dcfc5d08b19f4ef48fb3add2fda29500",
+      "task": 4,
+      "start": 1796222088.4133778,
+      "end": 1796222088.4301271,
+      "result": "completed",
+      "detail": "{\"review\": \"keep\"}",
+      "usage": "unknown",
+      "snapshot": "{\"claim\": {\"expr\": \"n + 0 == n and n < n + 1\", \"status\": \"open\"}, \"stage\": \"review\", \"adapter\": \"codex-batch\", \"root\": 1, \"budget\": 32, \"spent_before\": 1, \"route\": 1, \"proposal\": {\"route\": \"split\", \"review\": \"keep\", \"tactic\": \"simp\", \"parts\": [\"rfl\", \"omega\"]}}"
+    },
+    {
+      "token": "e5c63bd19ba7466590adb3098554bf18",
+      "task": 2,
+      "start": 1796222088.4156835,
+      "end": 1796222088.4235346,
+      "result": "completed",
+      "detail": "{\"route\": \"direct\"}",
+      "usage": "unknown",
+      "snapshot": "{\"claim\": {\"expr\": \"n + 0 == n\", \"status\": \"open\"}, \"stage\": \"plan\", \"adapter\": \"codex-batch\", \"root\": 1, \"budget\": 32, \"spent_before\": 2, \"route\": 0, \"proposal\": {\"route\": \"split\", \"review\": \"keep\", \"tactic\": \"simp\", \"parts\": [\"rfl\", \"omega\"]}}"
+    },
+    {
+      "token": "e6b92a7bdf374cc4826e9cdf366f96ca",
+      "task": 5,
+      "start": 1796222088.4260616,
+      "end": 1796222088.447289,
+      "result": "completed",
+      "detail": "{\"review\": \"keep\"}",
+      "usage": "unknown",
+      "snapshot": "{\"claim\": {\"expr\": \"n + 0 == n\", \"status\": \"open\"}, \"stage\": \"review\", \"adapter\": \"codex-batch\", \"root\": 1, \"budget\": 32, \"spent_before\": 3, \"route\": 2, \"proposal\": {\"route\": \"split\", \"review\": \"keep\", \"tactic\": \"simp\", \"parts\": [\"rfl\", \"omega\"]}}"
+    },
+    {
+      "token": "7a4c792d764f4b348693fbd00cf822d7",
+      "task": 3,
+      "start": 1796222088.4325962,
+      "end": 1796222088.4400938,
+      "result": "completed",
+      "detail": "{\"route\": \"direct\"}",
+      "usage": "unknown",
+      "snapshot": "{\"claim\": {\"expr\": \"n < n + 1\", \"status\": \"open\"}, \"stage\": \"plan\", \"adapter\": \"codex-batch\", \"root\": 1, \"budget\": 32, \"spent_before\": 4, \"route\": 0, \"proposal\": {\"route\": \"split\", \"review\": \"keep\", \"tactic\": \"simp\", \"parts\": [\"rfl\", \"omega\"]}}"
+    },
+    {
+      "token": "9f15246b65674ba29e1958034bc9b244",
+      "task": 6,
+      "start": 1796222088.4421773,
+      "end": 1796222088.463206,
+      "result": "completed",
+      "detail": "{\"review\": \"keep\"}",
+      "usage": "unknown",
+      "snapshot": "{\"claim\": {\"expr\": \"n < n + 1\", \"status\": \"open\"}, \"stage\": \"review\", \"adapter\": \"codex-batch\", \"root\": 1, \"budget\": 32, \"spent_before\": 5, \"route\": 3, \"proposal\": {\"route\": \"split\", \"review\": \"keep\", \"tactic\": \"simp\", \"parts\": [\"rfl\", \"omega\"]}}"
+    },
+    {
+      "token": "5795a36f04ca4a2aa5748db3778cf885",
+      "task": 7,
+      "start": 1796222088.4493074,
+      "end": 1796222096.1403294,
+      "result": "completed",
+      "detail": "{\"source_hash\": \"e9547f6855c69128cef82dc52f20f0ce95601257c7bfe28e3553898c301e978b\", \"proof\": {\"tactic\": \"rfl\"}}",
+      "usage": "unknown",
+      "snapshot": "{\"claim\": {\"expr\": \"n + 0 == n\", \"status\": \"open\"}, \"stage\": \"solve\", \"adapter\": \"codex-batch\", \"root\": 1, \"budget\": 32, \"spent_before\": 6, \"route\": 2, \"proposal\": {\"route\": \"split\", \"review\": \"keep\", \"tactic\": \"simp\", \"parts\": [\"rfl\", \"omega\"]}}"
+    },
+    {
+      "token": "cf71b0ed41594f4db4ed357ba17a1fd1",
+      "task": 8,
+      "start": 1796222088.4660378,
+      "end": 1796222096.2059004,
+      "result": "completed",
+      "detail": "{\"source_hash\": \"58e12f0300fe0bc4b41067dd141e4e990d62eb49a883365adfbf7ee875fb9907\", \"proof\": {\"tactic\": \"omega\"}}",
+      "usage": "unknown",
+      "snapshot": "{\"claim\": {\"expr\": \"n < n + 1\", \"status\": \"open\"}, \"stage\": \"solve\", \"adapter\": \"codex-batch\", \"root\": 1, \"budget\": 32, \"spent_before\": 7, \"route\": 3, \"proposal\": {\"route\": \"split\", \"review\": \"keep\", \"tactic\": \"simp\", \"parts\": [\"rfl\", \"omega\"]}}"
+    },
+    {
+      "token": "2c2cc9243d954e1a8e67dffbab1692ed",
+      "task": 9,
+      "start": 1796222096.2088017,
+      "end": 1796222099.0133414,
+      "result": "completed",
+      "detail": "{\"source_hash\": \"482a761cbc69c11e19824353742f1ca2f39ec735ddb302af336e757390775aa8\", \"proof\": {\"parts\": [{\"tactic\": \"rfl\"}, {\"tactic\": \"omega\"}]}}",
+      "usage": "unknown",
+      "snapshot": "{\"claim\": {\"expr\": \"n + 0 == n and n < n + 1\", \"status\": \"open\"}, \"stage\": \"bridge\", \"adapter\": \"codex-batch\", \"root\": 1, \"budget\": 32, \"spent_before\": 8, \"route\": 1, \"proposal\": {\"route\": \"split\", \"review\": \"keep\", \"tactic\": \"simp\", \"parts\": [\"rfl\", \"omega\"]}}"
+    }
+  ],
+  "events": [
+    {
+      "seq": 1,
+      "mission": "e80aaafb10a948d6",
+      "time": 1796221968.4798262,
+      "kind": "claim.open",
+      "payload": "{\"claim\": 1, \"expr\": \"n + 0 == n and n < n + 1\"}"
+    },
+    {
+      "seq": 2,
+      "mission": "e80aaafb10a948d6",
+      "time": 1796221968.4798622,
+      "kind": "queued",
+      "payload": "{\"task\": 1, \"claim\": 1, \"stage\": \"plan\"}"
+    },
+    {
+      "seq": 3,
+      "mission": "e80aaafb10a948d6",
+      "time": 1796221968.4798815,
+      "kind": "created",
+      "payload": "{\"root\": 1, \"budget\": 32, \"adapter\": \"codex-batch\"}"
+    },
+    {
+      "seq": 4,
+      "mission": "e80aaafb10a948d6",
+      "time": 1796221968.724716,
+      "kind": "leased",
+      "payload": "{\"task\": 1, \"token\": \"5247705422c840529de6f4eafc9ea906\"}"
+    },
+    {
+      "seq": 5,
+      "mission": "e80aaafb10a948d6",
+      "time": 1796221968.7247343,
+      "kind": "running",
+      "payload": "{\"task\": 1}"
+    },
+    {
+      "seq": 6,
+      "mission": "e80aaafb10a948d6",
+      "time": 1796222088.4088686,
+      "kind": "completed",
+      "payload": "{\"task\": 1, \"status\": \"completed\", \"detail\": {\"route\": \"split\", \"model_proposal\": {\"route\": \"split\", \"review\": \"keep\", \"tactic\": \"simp\", \"parts\": [\"rfl\", \"omega\"]}}}"
+    },
+    {
+      "seq": 7,
+      "mission": "e80aaafb10a948d6",
+      "time": 1796222088.4095244,
+      "kind": "claim.open",
+      "payload": "{\"claim\": 2, \"expr\": \"n + 0 == n\"}"
+    },
+    {
+      "seq": 8,
+      "mission": "e80aaafb10a948d6",
+      "time": 1796222088.4096007,
+      "kind": "queued",
+      "payload": "{\"task\": 2, \"claim\": 2, \"stage\": \"plan\"}"
+    },
+    {
+      "seq": 9,
+      "mission": "e80aaafb10a948d6",
+      "time": 1796222088.4097157,
+      "kind": "claim.open",
+      "payload": "{\"claim\": 3, \"expr\": \"n < n + 1\"}"
+    },
+    {
+      "seq": 10,
+      "mission": "e80aaafb10a948d6",
+      "time": 1796222088.4097455,
+      "kind": "queued",
+      "payload": "{\"task\": 3, \"claim\": 3, \"stage\": \"plan\"}"
+    },
+    {
+      "seq": 11,
+      "mission": "e80aaafb10a948d6",
+      "time": 1796222088.4108887,
+      "kind": "route.proposed",
+      "payload": "{\"route\": 1, \"children\": [2, 3]}"
+    },
+    {
+      "seq": 12,
+      "mission": "e80aaafb10a948d6",
+      "time": 1796222088.4109485,
+      "kind": "queued",
+      "payload": "{\"task\": 4, \"claim\": 1, \"stage\": \"review\"}"
+    },
+    {
+      "seq": 13,
+      "mission": "e80aaafb10a948d6",
+      "time": 1796222088.4137244,
+      "kind": "leased",
+      "payload": "{\"task\": 4, \"token\": \"dcfc5d08b19f4ef48fb3add2fda29500\"}"
+    },
+    {
+      "seq": 14,
+      "mission": "e80aaafb10a948d6",
+      "time": 1796222088.413749,
+      "kind": "running",
+      "payload": "{\"task\": 4}"
+    },
+    {
+      "seq": 15,
+      "mission": "e80aaafb10a948d6",
+      "time": 1796222088.4160082,
+      "kind": "leased",
+      "payload": "{\"task\": 2, \"token\": \"e5c63bd19ba7466590adb3098554bf18\"}"
+    },
+    {
+      "seq": 16,
+      "mission": "e80aaafb10a948d6",
+      "time": 1796222088.4160237,
+      "kind": "running",
+      "payload": "{\"task\": 2}"
+    },
+    {
+      "seq": 17,
+      "mission": "e80aaafb10a948d6",
+      "time": 1796222088.4236145,
+      "kind": "completed",
+      "payload": "{\"task\": 2, \"status\": \"completed\", \"detail\": {\"route\": \"direct\"}}"
+    },
+    {
+      "seq": 18,
+      "mission": "e80aaafb10a948d6",
+      "time": 1796222088.4237635,
+      "kind": "route.proposed",
+      "payload": "{\"route\": 2, \"children\": []}"
+    },
+    {
+      "seq": 19,
+      "mission": "e80aaafb10a948d6",
+      "time": 1796222088.423827,
+      "kind": "queued",
+      "payload": "{\"task\": 5, \"claim\": 2, \"stage\": \"review\"}"
+    },
+    {
+      "seq": 20,
+      "mission": "e80aaafb10a948d6",
+      "time": 1796222088.4263918,
+      "kind": "leased",
+      "payload": "{\"task\": 5, \"token\": \"e6b92a7bdf374cc4826e9cdf366f96ca\"}"
+    },
+    {
+      "seq": 21,
+      "mission": "e80aaafb10a948d6",
+      "time": 1796222088.4264212,
+      "kind": "running",
+      "payload": "{\"task\": 5}"
+    },
+    {
+      "seq": 22,
+      "mission": "e80aaafb10a948d6",
+      "time": 1796222088.4302082,
+      "kind": "completed",
+      "payload": "{\"task\": 4, \"status\": \"completed\", \"detail\": {\"review\": \"keep\"}}"
+    },
+    {
+      "seq": 23,
+      "mission": "e80aaafb10a948d6",
+      "time": 1796222088.4302564,
+      "kind": "route.active",
+      "payload": "{\"route\": 1}"
+    },
+    {
+      "seq": 24,
+      "mission": "e80aaafb10a948d6",
+      "time": 1796222088.4329495,
+      "kind": "leased",
+      "payload": "{\"task\": 3, \"token\": \"7a4c792d764f4b348693fbd00cf822d7\"}"
+    },
+    {
+      "seq": 25,
+      "mission": "e80aaafb10a948d6",
+      "time": 1796222088.4329755,
+      "kind": "running",
+      "payload": "{\"task\": 3}"
+    },
+    {
+      "seq": 26,
+      "mission": "e80aaafb10a948d6",
+      "time": 1796222088.44016,
+      "kind": "completed",
+      "payload": "{\"task\": 3, \"status\": \"completed\", \"detail\": {\"route\": \"direct\"}}"
+    },
+    {
+      "seq": 27,
+      "mission": "e80aaafb10a948d6",
+      "time": 1796222088.4402728,
+      "kind": "route.proposed",
+      "payload": "{\"route\": 3, \"children\": []}"
+    },
+    {
+      "seq": 28,
+      "mission": "e80aaafb10a948d6",
+      "time": 1796222088.440321,
+      "kind": "queued",
+      "payload": "{\"task\": 6, \"claim\": 3, \"stage\": \"review\"}"
+    },
+    {
+      "seq": 29,
+      "mission": "e80aaafb10a948d6",
+      "time": 1796222088.442436,
+      "kind": "leased",
+      "payload": "{\"task\": 6, \"token\": \"9f15246b65674ba29e1958034bc9b244\"}"
+    },
+    {
+      "seq": 30,
+      "mission": "e80aaafb10a948d6",
+      "time": 1796222088.4424586,
+      "kind": "running",
+      "payload": "{\"task\": 6}"
+    },
+    {
+      "seq": 31,
+      "mission": "e80aaafb10a948d6",
+      "time": 1796222088.4473503,
+      "kind": "completed",
+      "payload": "{\"task\": 5, \"status\": \"completed\", \"detail\": {\"review\": \"keep\"}}"
+    },
+    {
+      "seq": 32,
+      "mission": "e80aaafb10a948d6",
+      "time": 1796222088.447423,
+      "kind": "route.active",
+      "payload": "{\"route\": 2}"
+    },
+    {
+      "seq": 33,
+      "mission": "e80aaafb10a948d6",
+      "time": 1796222088.447516,
+      "kind": "queued",
+      "payload": "{\"task\": 7, \"claim\": 2, \"stage\": \"solve\"}"
+    },
+    {
+      "seq": 34,
+      "mission": "e80aaafb10a948d6",
+      "time": 1796222088.4497817,
+      "kind": "leased",
+      "payload": "{\"task\": 7, \"token\": \"5795a36f04ca4a2aa5748db3778cf885\"}"
+    },
+    {
+      "seq": 35,
+      "mission": "e80aaafb10a948d6",
+      "time": 1796222088.4498262,
+      "kind": "running",
+      "payload": "{\"task\": 7}"
+    },
+    {
+      "seq": 36,
+      "mission": "e80aaafb10a948d6",
+      "time": 1796222088.4633155,
+      "kind": "completed",
+      "payload": "{\"task\": 6, \"status\": \"completed\", \"detail\": {\"review\": \"keep\"}}"
+    },
+    {
+      "seq": 37,
+      "mission": "e80aaafb10a948d6",
+      "time": 1796222088.463402,
+      "kind": "route.active",
+      "payload": "{\"route\": 3}"
+    },
+    {
+      "seq": 38,
+      "mission": "e80aaafb10a948d6",
+      "time": 1796222088.4635296,
+      "kind": "queued",
+      "payload": "{\"task\": 8, \"claim\": 3, \"stage\": \"solve\"}"
+    },
+    {
+      "seq": 39,
+      "mission": "e80aaafb10a948d6",
+      "time": 1796222088.4663842,
+      "kind": "leased",
+      "payload": "{\"task\": 8, \"token\": \"cf71b0ed41594f4db4ed357ba17a1fd1\"}"
+    },
+    {
+      "seq": 40,
+      "mission": "e80aaafb10a948d6",
+      "time": 1796222088.4664092,
+      "kind": "running",
+      "payload": "{\"task\": 8}"
+    },
+    {
+      "seq": 41,
+      "mission": "e80aaafb10a948d6",
+      "time": 1796222096.1403995,
+      "kind": "completed",
+      "payload": "{\"task\": 7, \"status\": \"completed\", \"detail\": {\"source_hash\": \"e9547f6855c69128cef82dc52f20f0ce95601257c7bfe28e3553898c301e978b\", \"proof\": {\"tactic\": \"rfl\"}}}"
+    },
+    {
+      "seq": 42,
+      "mission": "e80aaafb10a948d6",
+      "time": 1796222096.1405604,
+      "kind": "route.closed",
+      "payload": "{\"route\": 2}"
+    },
+    {
+      "seq": 43,
+      "mission": "e80aaafb10a948d6",
+      "time": 1796222096.1405766,
+      "kind": "claim.verified",
+      "payload": "{\"claim\": 2, \"source_hash\": \"e9547f6855c69128cef82dc52f20f0ce95601257c7bfe28e3553898c301e978b\"}"
+    },
+    {
+      "seq": 44,
+      "mission": "e80aaafb10a948d6",
+      "time": 1796222096.2059684,
+      "kind": "completed",
+      "payload": "{\"task\": 8, \"status\": \"completed\", \"detail\": {\"source_hash\": \"58e12f0300fe0bc4b41067dd141e4e990d62eb49a883365adfbf7ee875fb9907\", \"proof\": {\"tactic\": \"omega\"}}}"
+    },
+    {
+      "seq": 45,
+      "mission": "e80aaafb10a948d6",
+      "time": 1796222096.206109,
+      "kind": "route.closed",
+      "payload": "{\"route\": 3}"
+    },
+    {
+      "seq": 46,
+      "mission": "e80aaafb10a948d6",
+      "time": 1796222096.2061253,
+      "kind": "claim.verified",
+      "payload": "{\"claim\": 3, \"source_hash\": \"58e12f0300fe0bc4b41067dd141e4e990d62eb49a883365adfbf7ee875fb9907\"}"
+    },
+    {
+      "seq": 47,
+      "mission": "e80aaafb10a948d6",
+      "time": 1796222096.2066863,
+      "kind": "queued",
+      "payload": "{\"task\": 9, \"claim\": 1, \"stage\": \"bridge\"}"
+    },
+    {
+      "seq": 48,
+      "mission": "e80aaafb10a948d6",
+      "time": 1796222096.209066,
+      "kind": "leased",
+      "payload": "{\"task\": 9, \"token\": \"2c2cc9243d954e1a8e67dffbab1692ed\"}"
+    },
+    {
+      "seq": 49,
+      "mission": "e80aaafb10a948d6",
+      "time": 1796222096.2090986,
+      "kind": "running",
+      "payload": "{\"task\": 9}"
+    },
+    {
+      "seq": 50,
+      "mission": "e80aaafb10a948d6",
+      "time": 1796222099.013453,
+      "kind": "completed",
+      "payload": "{\"task\": 9, \"status\": \"completed\", \"detail\": {\"source_hash\": \"482a761cbc69c11e19824353742f1ca2f39ec735ddb302af336e757390775aa8\", \"proof\": {\"parts\": [{\"tactic\": \"rfl\"}, {\"tactic\": \"omega\"}]}}}"
+    },
+    {
+      "seq": 51,
+      "mission": "e80aaafb10a948d6",
+      "time": 1796222099.0136743,
+      "kind": "route.closed",
+      "payload": "{\"route\": 1}"
+    },
+    {
+      "seq": 52,
+      "mission": "e80aaafb10a948d6",
+      "time": 1796222099.0137024,
+      "kind": "claim.verified",
+      "payload": "{\"claim\": 1, \"source_hash\": \"482a761cbc69c11e19824353742f1ca2f39ec735ddb302af336e757390775aa8\"}"
+    }
+  ]
+}

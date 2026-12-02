@@ -14,12 +14,13 @@ async function api(path, body) {
 }
 
 function Graph({data}) {
-  return data.claims.map(c => <article className="panel" key={c.id}>
+  return data.claims.map(c => <article className="panel" id={'claim-'+c.id} key={c.id}>
     <div className="row"><small>命题 {c.id}</small><span className="pill">{label(c.status)}</span></div>
     <h2><code>∀ n : Nat, {c.expr}</code></h2>
     {data.routes.filter(r=>r.parent===c.id).map(r=><div className="edge" key={r.id}>
       <small>路线 {r.id}</small>　{r.kind} · {label(r.status)}
-      {r.children.length>0 && <p>需要同时成立　{r.children.map(id=>'C'+id).join(' + ')}</p>}
+      {r.children.length>0 && <p>需要同时成立　{r.children.map((id,index)=><React.Fragment key={index}>
+        {index>0 && ' + '}<a href={'#claim-'+id}>C{id}</a></React.Fragment>)}</p>}
     </div>)}
   </article>);
 }
