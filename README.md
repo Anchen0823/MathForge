@@ -59,3 +59,5 @@ python -m benchmarks.run --mode direct --workspace workspace/baseline --out work
 - [当前状态与接力](docs/STATUS.md)
 - [任务看板](docs/BOARD.md)
 - [完整规格](PROJECT_PLAN.md)
+- [本地工作台与研究工具](docs/WORKBENCH.md)
+- [真实实验和配对消融](docs/EXPERIMENTS.md)

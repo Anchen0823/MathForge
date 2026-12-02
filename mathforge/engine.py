@@ -45,12 +45,17 @@ def perform(store, t, deadline, stop):
             raise ValueError("invalid route")
         return {"route": kind}
     if stage == "review":
+        if store.rows("SELECT route FROM method WHERE route=?",t["route"]):
+            return {"review":"keep"}
         valid = route["kind"] != "split" or bool(formula.children())
         review = decision("critic", m, formula, ctx, deadline, stop) if valid else "prune"
         if review not in ("keep", "prune"):
             raise ValueError("invalid review")
         return {"review": review}
-    if stage == "bridge":
+    method = store.rows("SELECT proof FROM method WHERE route=?",t["route"])
+    if method and stage == "solve":
+        proof = json.loads(method[0]["proof"])
+    elif stage == "bridge":
         rows = store.rows("""SELECT c.cert FROM edge e JOIN claim c ON c.id=e.child
                              WHERE e.route=? ORDER BY ordinal""", t["route"])
         proof = {"parts": [json.loads(r["cert"])["proof"] for r in rows]}
@@ -62,7 +67,11 @@ def perform(store, t, deadline, stop):
     else:
         tactic = decision("prover", m, formula, ctx, deadline, stop)
         proof = {"tactic": tactic}
-    return {"certificate": verify(formula.expression, proof, deadline, stop)}
+    try:
+        return {"certificate": verify(formula.expression, proof, deadline, stop)}
+    except Rejected as exc:
+        exc.proof = proof
+        raise
 
 
 def fallback(store, t):
@@ -116,6 +125,14 @@ def apply(store, t, outcome):
         store.db.execute("UPDATE route SET status=? WHERE id=?", (state,t["route"]))
         store.event(mid,"route."+state,route=t["route"])
         store.event(mid,"claim."+cert["status"],claim=cid,source_hash=cert["source_hash"])
+        root_closed = store.mission(mid)["root"] == cid
+        for other in store.rows("""SELECT * FROM task WHERE mission=? AND (claim=? OR ?)
+                                   AND status IN ('running','queued')""",mid,cid,root_closed):
+            if other["status"] == "running":
+                store.release(other,"superseded",{"certified":cid},"cancelled")
+            else:
+                store.db.execute("UPDATE task SET status='cancelled' WHERE id=?",(other["id"],))
+                store.event(mid,"superseded",task=other["id"],certified=cid)
     propagate(store,mid)
 
 
@@ -142,7 +159,8 @@ def execute(workspace, t, deadline, cancel):
         return True
     except (Rejected, ValueError, KeyError, IndexError) as exc:
         with store.transaction():
-            if store.release(t,"candidate_rejected",{"reason":str(exc)}, "failed"):
+            detail = {"reason":str(exc), "proof":getattr(exc,"proof",None)}
+            if store.release(t,"candidate_rejected",detail, "failed"):
                 if t["route"]:
                     store.db.execute("UPDATE route SET status='blocked' WHERE id=?", (t["route"],))
                     store.event(t["mission"],"route.blocked",route=t["route"])
@@ -151,13 +169,15 @@ def execute(workspace, t, deadline, cancel):
         return True
     except (Interrupted, TimeoutError, RuntimeError, OSError) as exc:
         with store.transaction():
-            store.release(t, "checkpoint", {"reason":str(exc)}, "queued")
+            if not store.release(t, "checkpoint", {"reason":str(exc)}, "queued"):
+                return True  # Already superseded or reclaimed; other work can continue.
         return False
     finally:
         store.db.close()
 
 
-def run_mission(store, mid, max_tasks=32, max_wall_time=300, max_workers=1, cancel=None):
+def run_mission(store, mid, max_tasks=32, max_wall_time=300, max_workers=1, cancel=None,
+                exploration=False, use_library=True):
     if min(max_tasks,max_wall_time,max_workers) < 1 or max_workers > 8:
         raise ValueError("positive budgets required, max_workers <= 8")
     cancel = cancel or threading.Event()
@@ -174,6 +194,11 @@ def run_mission(store, mid, max_tasks=32, max_wall_time=300, max_workers=1, canc
                     active.add(pool.submit(execute,store.path,task,deadline,cancel))
                     issued += 1
                 if not active:
+                    m = store.mission(mid)
+                    if exploration and issued < max_tasks and not m["stopped"] and m["spent"] < m["budget"]:
+                        from .research import explore
+                        if explore(store,mid,use_library):
+                            continue
                     break
                 done, active = wait(active, return_when=FIRST_COMPLETED, timeout=0.5)
                 for job in done:

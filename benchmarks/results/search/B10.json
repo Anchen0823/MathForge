@@ -1,0 +1,256 @@
+{
+  "mission": {
+    "id": "6c64dbef243d47e7",
+    "title": "乘法分配",
+    "root": 12,
+    "stopped": 0,
+    "adapter": "replay",
+    "proposal": {
+      "route": "direct",
+      "review": "keep",
+      "tactic": "simp_mul",
+      "parts": []
+    },
+    "budget": 16,
+    "spent": 3
+  },
+  "claims": [
+    {
+      "id": 12,
+      "mission": "6c64dbef243d47e7",
+      "expr": "n * (n + 1) == n * n + n",
+      "status": "verified",
+      "cert": {
+        "schema": 1,
+        "status": "verified",
+        "expression": "n * (n + 1) == n * n + n",
+        "target": "∀ n : Nat, ((n * (n + (1 : Nat))) = ((n * n) + n))",
+        "target_hash": "af654c0e407b9a5002178db85e6ae60039e89280c4596441083fa48a41138ecc",
+        "proof": {
+          "tactic": "simp_mul"
+        },
+        "source": "import Std\nset_option autoImplicit false\nset_option linter.unusedSimpArgs false in\ntheorem result : ∀ n : Nat, ((n * (n + (1 : Nat))) = ((n * n) + n)) := by\n  intro n\n  simp [Nat.mul_comm, Nat.mul_add, Nat.add_mul]\nexample : ∀ n : Nat, ((n * (n + (1 : Nat))) = ((n * n) + n)) := result\n#print axioms result\n",
+        "source_hash": "e427de9fd6963ed2bf9325570b8229cebb3de6b8be972cafa32de67f5787cf80",
+        "toolchain": "leanprover/lean4:v4.33.1",
+        "compiler": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+        "git_commit": "ca09ba110d6b6ed8dd2578b5f9c8c1f200db193c",
+        "allowed_axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "axioms": [
+          "propext"
+        ],
+        "clean_runs": [
+          "'result' depends on axioms: [propext]",
+          "'result' depends on axioms: [propext]"
+        ]
+      }
+    }
+  ],
+  "routes": [
+    {
+      "id": 14,
+      "parent": 12,
+      "kind": "direct",
+      "status": "closed",
+      "children": []
+    }
+  ],
+  "tasks": [
+    {
+      "id": 36,
+      "mission": "6c64dbef243d47e7",
+      "claim": 12,
+      "stage": "plan",
+      "route": 0,
+      "status": "completed",
+      "priority": 1.0,
+      "token": null,
+      "expiry": null,
+      "tries": 1
+    },
+    {
+      "id": 37,
+      "mission": "6c64dbef243d47e7",
+      "claim": 12,
+      "stage": "review",
+      "route": 14,
+      "status": "completed",
+      "priority": 3.0,
+      "token": null,
+      "expiry": null,
+      "tries": 1
+    },
+    {
+      "id": 38,
+      "mission": "6c64dbef243d47e7",
+      "claim": 12,
+      "stage": "solve",
+      "route": 14,
+      "status": "completed",
+      "priority": 2.0,
+      "token": null,
+      "expiry": null,
+      "tries": 1
+    }
+  ],
+  "attempts": [
+    {
+      "token": "4e9a24bd25c248548eeb6eadf1d98608",
+      "task": 36,
+      "start": 1796220623.974127,
+      "end": 1796220623.9820914,
+      "result": "completed",
+      "detail": "{\"route\": \"direct\"}",
+      "usage": "unknown"
+    },
+    {
+      "token": "5ec871907d564984bf7369ca2b88fe05",
+      "task": 37,
+      "start": 1796220623.9839163,
+      "end": 1796220623.990293,
+      "result": "completed",
+      "detail": "{\"review\": \"keep\"}",
+      "usage": "unknown"
+    },
+    {
+      "token": "3520fc304b1c44378c8d3f6f67b80865",
+      "task": 38,
+      "start": 1796220623.9924698,
+      "end": 1796220627.2984524,
+      "result": "completed",
+      "detail": "{\"source_hash\": \"e427de9fd6963ed2bf9325570b8229cebb3de6b8be972cafa32de67f5787cf80\", \"proof\": {\"tactic\": \"simp_mul\"}}",
+      "usage": "unknown"
+    }
+  ],
+  "events": [
+    {
+      "seq": 211,
+      "mission": "6c64dbef243d47e7",
+      "time": 1796220623.9722211,
+      "kind": "claim.open",
+      "payload": "{\"claim\": 12, \"expr\": \"n * (n + 1) == n * n + n\"}"
+    },
+    {
+      "seq": 212,
+      "mission": "6c64dbef243d47e7",
+      "time": 1796220623.9722643,
+      "kind": "queued",
+      "payload": "{\"task\": 36, \"claim\": 12, \"stage\": \"plan\"}"
+    },
+    {
+      "seq": 213,
+      "mission": "6c64dbef243d47e7",
+      "time": 1796220623.972288,
+      "kind": "created",
+      "payload": "{\"root\": 12, \"budget\": 16, \"adapter\": \"replay\"}"
+    },
+    {
+      "seq": 214,
+      "mission": "6c64dbef243d47e7",
+      "time": 1796220623.9743547,
+      "kind": "leased",
+      "payload": "{\"task\": 36, \"token\": \"4e9a24bd25c248548eeb6eadf1d98608\"}"
+    },
+    {
+      "seq": 215,
+      "mission": "6c64dbef243d47e7",
+      "time": 1796220623.974386,
+      "kind": "running",
+      "payload": "{\"task\": 36}"
+    },
+    {
+      "seq": 216,
+      "mission": "6c64dbef243d47e7",
+      "time": 1796220623.9821572,
+      "kind": "completed",
+      "payload": "{\"task\": 36, \"status\": \"completed\", \"detail\": {\"route\": \"direct\"}}"
+    },
+    {
+      "seq": 217,
+      "mission": "6c64dbef243d47e7",
+      "time": 1796220623.982277,
+      "kind": "route.proposed",
+      "payload": "{\"route\": 14, \"children\": []}"
+    },
+    {
+      "seq": 218,
+      "mission": "6c64dbef243d47e7",
+      "time": 1796220623.9823294,
+      "kind": "queued",
+      "payload": "{\"task\": 37, \"claim\": 12, \"stage\": \"review\"}"
+    },
+    {
+      "seq": 219,
+      "mission": "6c64dbef243d47e7",
+      "time": 1796220623.9841337,
+      "kind": "leased",
+      "payload": "{\"task\": 37, \"token\": \"5ec871907d564984bf7369ca2b88fe05\"}"
+    },
+    {
+      "seq": 220,
+      "mission": "6c64dbef243d47e7",
+      "time": 1796220623.984171,
+      "kind": "running",
+      "payload": "{\"task\": 37}"
+    },
+    {
+      "seq": 221,
+      "mission": "6c64dbef243d47e7",
+      "time": 1796220623.9903553,
+      "kind": "completed",
+      "payload": "{\"task\": 37, \"status\": \"completed\", \"detail\": {\"review\": \"keep\"}}"
+    },
+    {
+      "seq": 222,
+      "mission": "6c64dbef243d47e7",
+      "time": 1796220623.9904215,
+      "kind": "route.active",
+      "payload": "{\"route\": 14}"
+    },
+    {
+      "seq": 223,
+      "mission": "6c64dbef243d47e7",
+      "time": 1796220623.9904926,
+      "kind": "queued",
+      "payload": "{\"task\": 38, \"claim\": 12, \"stage\": \"solve\"}"
+    },
+    {
+      "seq": 224,
+      "mission": "6c64dbef243d47e7",
+      "time": 1796220623.9927857,
+      "kind": "leased",
+      "payload": "{\"task\": 38, \"token\": \"3520fc304b1c44378c8d3f6f67b80865\"}"
+    },
+    {
+      "seq": 225,
+      "mission": "6c64dbef243d47e7",
+      "time": 1796220623.9928336,
+      "kind": "running",
+      "payload": "{\"task\": 38}"
+    },
+    {
+      "seq": 226,
+      "mission": "6c64dbef243d47e7",
+      "time": 1796220627.2985249,
+      "kind": "completed",
+      "payload": "{\"task\": 38, \"status\": \"completed\", \"detail\": {\"source_hash\": \"e427de9fd6963ed2bf9325570b8229cebb3de6b8be972cafa32de67f5787cf80\", \"proof\": {\"tactic\": \"simp_mul\"}}}"
+    },
+    {
+      "seq": 227,
+      "mission": "6c64dbef243d47e7",
+      "time": 1796220627.2986727,
+      "kind": "route.closed",
+      "payload": "{\"route\": 14}"
+    },
+    {
+      "seq": 228,
+      "mission": "6c64dbef243d47e7",
+      "time": 1796220627.2986846,
+      "kind": "claim.verified",
+      "payload": "{\"claim\": 12, \"source_hash\": \"e427de9fd6963ed2bf9325570b8229cebb3de6b8be972cafa32de67f5787cf80\"}"
+    }
+  ]
+}

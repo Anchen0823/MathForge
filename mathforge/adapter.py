@@ -3,6 +3,7 @@ import json
 import os
 from pathlib import Path
 import tempfile
+import time
 
 from .process import run
 from .verify import TACTICS
@@ -56,7 +57,7 @@ def propose(role, context, deadline, stop):
               "conjunctions; counterexample searches n=0..63. For critic, keep a viable plan. "
               "For prover, select a tactic for the current goal. Context: " +
               json.dumps(context, ensure_ascii=False))
-    result = request(prompt, object_schema({field: FIELDS[field]}), deadline, stop)
+    result = request(prompt, object_schema({field: FIELDS[field]}), min(deadline,time.monotonic()+240), stop)
     if not isinstance(result, dict) or set(result) != {field} or result[field] not in values:
         raise ValueError("invalid model decision")
     return result[field]

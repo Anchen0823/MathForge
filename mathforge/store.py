@@ -33,6 +33,12 @@ CREATE TABLE IF NOT EXISTS attempt (
 CREATE TABLE IF NOT EXISTS event (
  seq INTEGER PRIMARY KEY, mission TEXT NOT NULL REFERENCES mission, time REAL, kind TEXT, payload TEXT);
 CREATE INDEX IF NOT EXISTS queue ON task(mission,status,priority);
+CREATE TABLE IF NOT EXISTS attempt_input (
+ token TEXT PRIMARY KEY REFERENCES attempt, snapshot TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS library ON claim(expr,status);
+CREATE TABLE IF NOT EXISTS method (
+ route INTEGER PRIMARY KEY REFERENCES route, claim INTEGER NOT NULL REFERENCES claim,
+ fingerprint TEXT NOT NULL, proof TEXT NOT NULL, origin TEXT NOT NULL, UNIQUE(claim,fingerprint));
 """
 
 
@@ -124,6 +130,9 @@ class Store:
         with self.transaction():
             self.mission(mid)
             self.db.execute("UPDATE mission SET stopped=?,budget=budget+? WHERE id=?", (stopped, extra, mid))
+            if stopped:
+                for task in self.rows("SELECT * FROM task WHERE mission=? AND status='running'",mid):
+                    self.release(task,"checkpoint",{"reason":"operator paused"},"queued")
             self.event(mid, "paused" if stopped else "resumed", extra=extra)
 
     def release(self, task, result, detail, state):
@@ -145,9 +154,15 @@ class Store:
                 return None
             if self.one("SELECT count(*) n FROM task WHERE mission=? AND status='running'", mid)["n"] >= limit:
                 return None
+            if self.one("SELECT status FROM claim WHERE id=?",m["root"])["status"] in ("verified","refuted"):
+                return None
+            # Every fifth grant favors the oldest queued task. The other grants
+            # favor high-value stages, shared dependencies, and cheaper fresh attempts.
+            order = "t.id" if m["spent"] % 5 == 4 else """(t.priority * (1 +
+                (SELECT count(*) FROM edge WHERE child=c.id)) / (1.0+t.tries)) DESC,t.id"""
             rows = self.rows("""SELECT t.* FROM task t JOIN claim c ON c.id=t.claim
                 WHERE t.mission=? AND t.status='queued' AND c.status='open'
-                ORDER BY t.priority DESC,t.id LIMIT 1""", mid)
+                ORDER BY """ + order + " LIMIT 1", mid)
             if not rows:
                 return None
             task = rows[0]
@@ -156,6 +171,11 @@ class Store:
                             (token, now+30, task["id"]))
             self.db.execute("UPDATE mission SET spent=spent+1 WHERE id=?", (mid,))
             self.db.execute("INSERT INTO attempt(token,task,start) VALUES(?,?,?)", (token,task["id"],now))
+            frozen = {"claim":self.one("SELECT expr,status FROM claim WHERE id=?",task["claim"]),
+                      "stage":task["stage"],"adapter":m["adapter"],"root":m["root"],
+                      "budget":m["budget"],"spent_before":m["spent"],"route":task["route"],
+                      "proposal":json.loads(m["proposal"])}
+            self.db.execute("INSERT INTO attempt_input VALUES(?,?)",(token,json.dumps(frozen,ensure_ascii=False)))
             self.event(mid, "leased", task=task["id"], token=token)
             self.event(mid, "running", task=task["id"])
             task["token"] = token
@@ -170,6 +190,15 @@ class Store:
             return cur.rowcount != 1
 
     def snapshot(self, mid):
+        if self.db.in_transaction:
+            return self._snapshot(mid)
+        self.db.execute("BEGIN")
+        try:
+            return self._snapshot(mid)
+        finally:
+            self.db.rollback()
+
+    def _snapshot(self, mid):
         m = self.mission(mid)
         claims = self.rows("SELECT * FROM claim WHERE mission=? ORDER BY id", mid)
         routes = self.rows("""SELECT r.* FROM route r JOIN claim c ON c.id=r.parent
@@ -183,6 +212,7 @@ class Store:
                 c["cert"] = json.loads(c["cert"])
         return {"mission": m, "claims": claims, "routes": routes,
                 "tasks": self.rows("SELECT * FROM task WHERE mission=? ORDER BY id", mid),
-                "attempts": self.rows("""SELECT a.* FROM attempt a JOIN task t ON t.id=a.task
+                "attempts": self.rows("""SELECT a.*,i.snapshot FROM attempt a JOIN task t ON t.id=a.task
+                                         LEFT JOIN attempt_input i ON i.token=a.token
                                          WHERE t.mission=? ORDER BY a.start""", mid),
                 "events": self.rows("SELECT * FROM event WHERE mission=? ORDER BY seq", mid)}

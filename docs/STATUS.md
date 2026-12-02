@@ -1,4 +1,10 @@
 # 开发状态
+## 最新接力
+
+Phase 0、1 的公开 PR 1 已合并。后续迭代实现并测试了 Phase 2 调度、Phase 3 工作台、Phase 4 本地研究工具及 Phase 5 的首个已知结果复现。13 项自动化测试通过。已实现的数学输入限于受控的一元自然数语言；数学依赖固定为 Std。通用 Lean/Mathlib 题面、外部数学工程接入与独立盲测集可在此基础上扩展。
+
+运行说明见 README.md 和 docs/WORKBENCH.md，配对结果见 docs/EXPERIMENTS.md。离线可用 check-packet 复验 studies/successor-square，或用 benchmarks.run 重建整个开发题集。数据库保存累计预算、租约、证明和失败，工作台与 CLI 共用此状态。开发尝试与修正在 docs/ITERATIONS.md。
+
 ## Phase 0 / 1 验收记录
 
 GitHub 公开仓库为 Anchen0823/MathForge。基线 c98c94f 完成 Lean 烟测，真实 Codex 回答 decide。核心实现 1f571c5 已从 GitHub 克隆到临时目录，在新建 venv 内安装并通过已安装的 mathforge 命令运行合取任务，9 个调度步骤后获得 verified。

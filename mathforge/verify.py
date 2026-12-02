@@ -15,7 +15,8 @@ LEAN_COMMIT = "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
 ALLOW = frozenset({"propext", "Classical.choice", "Quot.sound"})
 TACTICS = {"rfl": "rfl", "simp": "simp", "omega": "omega", "decide": "decide",
            "commute_add": "exact Nat.add_comm _ _", "commute_mul": "exact Nat.mul_comm _ _",
-           "simp_arith": "simp +arith", "simp_mul": "simp [Nat.mul_comm, Nat.mul_add, Nat.add_mul]"}
+           "simp_arith": "simp +arith", "simp_mul": "simp [Nat.mul_comm, Nat.mul_add, Nat.add_mul]",
+           "grind": "grind"}
 
 
 def digest(s):
@@ -26,7 +27,8 @@ def declaration(formula, proof, name="result", depth=0):
     if depth > 12 or not isinstance(proof, dict):
         raise ValueError("invalid proof structure")
     if set(proof) == {"tactic"} and isinstance(proof["tactic"], str) and proof["tactic"] in TACTICS:
-        return f"theorem {name} : {formula.target} := by\n  intro n\n  {TACTICS[proof['tactic']]}\n"
+        options = "set_option linter.unusedSimpArgs false in\n" if proof["tactic"] == "simp_mul" else ""
+        return options + f"theorem {name} : {formula.target} := by\n  intro n\n  {TACTICS[proof['tactic']]}\n"
     if set(proof) != {"parts"} or not isinstance(proof["parts"], list):
         raise ValueError("unknown proof constructor")
     children = formula.children()
@@ -66,7 +68,7 @@ def audit(log):
         return []
     match = re.fullmatch(r"'result' depends on axioms:\s*\[([^\[\]]+)\]", log.strip())
     if not match:
-        raise Rejected("missing or ambiguous axiom report")
+        raise Rejected("missing or ambiguous axiom report: " + log[:3000])
     axioms = {s.strip() for s in match[1].split(",")}
     if not axioms <= ALLOW:
         raise Rejected("unapproved axioms: " + ", ".join(sorted(axioms - ALLOW)))
@@ -106,5 +108,7 @@ def verify(expression, proof, deadline, stop=lambda: False):
     return {"schema": 1, "status": "refuted" if "witness" in proof else "verified",
             "expression": formula.expression, "target": formula.target, "target_hash": digest(formula.target),
             "proof": proof, "source": code, "source_hash": digest(code), "toolchain": PIN,
-            "compiler": version.strip(), "git_commit": commit, "allowed_axioms": sorted(ALLOW),
+            "compiler": version.strip(), "git_commit": commit,
+            "verifier_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+            "allowed_axioms": sorted(ALLOW),
             "axioms": axioms, "clean_runs": logs}

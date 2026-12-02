@@ -19,6 +19,8 @@ def main():
     p.add_argument("--workers",type=int,default=1)
     p.add_argument("--mode",choices=["replay","local","direct"],default="replay")
     p.add_argument("--budget",type=int,default=16)
+    p.add_argument("--explore",action="store_true")
+    p.add_argument("--no-library",action="store_true")
     args = p.parse_args()
     store = Store(args.workspace)
     tasks = json.loads((ROOT/"dev.json").read_text(encoding="utf8"))
@@ -33,7 +35,7 @@ def main():
     for task in tasks:
         mid = store.create(task["title"],task["expression"],args.mode,records.get(task["id"]),args.budget)
         start = time.monotonic()
-        run_mission(store,mid,args.budget,90,args.workers)
+        run_mission(store,mid,args.budget,90,args.workers,exploration=args.explore,use_library=not args.no_library)
         s = store.snapshot(mid)
         result = dict(status(s), benchmark=task["id"], seconds=round(time.monotonic()-start,2))
         print(task["id"],result["state"],flush=True)
