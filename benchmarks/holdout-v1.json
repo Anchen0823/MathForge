@@ -1,0 +1,92 @@
+[
+  {
+    "id": "H01",
+    "title": "Holdout 01",
+    "expression": "(n + 17) * 4 == n * 4 + 68"
+  },
+  {
+    "id": "H02",
+    "title": "Holdout 02",
+    "expression": "n * 20 <= (n + 10) * 20 and n + 10 != n"
+  },
+  {
+    "id": "H03",
+    "title": "Holdout 03",
+    "expression": "n <= 10 or 8 < n"
+  },
+  {
+    "id": "H04",
+    "title": "Holdout 04",
+    "expression": "(n - 4) * 11 == n * 11 - 44"
+  },
+  {
+    "id": "H05",
+    "title": "Holdout 05",
+    "expression": "n * n + 11 <= (n + 21) * (n + 21)"
+  },
+  {
+    "id": "H06",
+    "title": "Holdout 06",
+    "expression": "n - 102 == 0"
+  },
+  {
+    "id": "H07",
+    "title": "Holdout 07",
+    "expression": "(n + 19) * 5 == n * 5 + 96"
+  },
+  {
+    "id": "H08",
+    "title": "Holdout 08",
+    "expression": "n * 3 <= (n + 9) * 3 and n + 9 != n"
+  },
+  {
+    "id": "H09",
+    "title": "Holdout 09",
+    "expression": "n <= 5 or 20 < n"
+  },
+  {
+    "id": "H10",
+    "title": "Holdout 10",
+    "expression": "(n - 7) * 6 == n * 6 - 43"
+  },
+  {
+    "id": "H11",
+    "title": "Holdout 11",
+    "expression": "n * n + 21 <= (n + 7) * (n + 7)"
+  },
+  {
+    "id": "H12",
+    "title": "Holdout 12",
+    "expression": "n - 76 == 0"
+  },
+  {
+    "id": "H13",
+    "title": "Holdout 13",
+    "expression": "(n + 9) * 5 == n * 5 + 45"
+  },
+  {
+    "id": "H14",
+    "title": "Holdout 14",
+    "expression": "n * 21 <= (n + 9) * 21 and n + 9 != n"
+  },
+  {
+    "id": "H15",
+    "title": "Holdout 15",
+    "expression": "n <= 5 or 17 < n"
+  },
+  {
+    "id": "H16",
+    "title": "Holdout 16",
+    "expression": "(n - 5) * 20 == n * 20 - 100"
+  },
+  {
+    "id": "H17",
+    "title": "Holdout 17",
+    "expression": "n * n + 9 <= (n + 4) * (n + 4)"
+  },
+  {
+    "id": "H18",
+    "title": "Holdout 18",
+    "expression": "n - 124 == 0"
+  }
+]

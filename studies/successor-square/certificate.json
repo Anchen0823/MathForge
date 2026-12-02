@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "status": "verified",
+  "expression": "(n + 1) * (n + 1) == 1 * n * n + 2 * n + 1",
+  "target": "∀ n : Nat, (((n + (1 : Nat)) * (n + (1 : Nat))) = (((((1 : Nat) * n) * n) + ((2 : Nat) * n)) + (1 : Nat)))",
+  "target_hash": "a3fe069b6b6f13918a5cc05cb97cb7078b86e22984e0fc3b873dbe233938679e",
+  "proof": {
+    "tactic": "grind"
+  },
+  "source": "import Std\nset_option autoImplicit false\ntheorem result : ∀ n : Nat, (((n + (1 : Nat)) * (n + (1 : Nat))) = (((((1 : Nat) * n) * n) + ((2 : Nat) * n)) + (1 : Nat))) := by\n  intro n\n  grind\nexample : ∀ n : Nat, (((n + (1 : Nat)) * (n + (1 : Nat))) = (((((1 : Nat) * n) * n) + ((2 : Nat) * n)) + (1 : Nat))) := result\n#print axioms result\n",
+  "source_hash": "3a80d4bac5e60c3e575b899da95362cc4ef085dc1805236e2e26ab80ba4698e6",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "compiler": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "git_commit": "ca09ba110d6b6ed8dd2578b5f9c8c1f200db193c",
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "clean_runs": [
+    "'result' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'result' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ]
+}

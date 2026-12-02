@@ -1,0 +1,244 @@
+{
+  "mission": {
+    "id": "f878a19d9a154ddb",
+    "title": "Polynomial identity for (n + 1) * (n + 1)",
+    "root": 1,
+    "stopped": 0,
+    "adapter": "local",
+    "proposal": null,
+    "budget": 32,
+    "spent": 2
+  },
+  "claims": [
+    {
+      "id": 1,
+      "mission": "f878a19d9a154ddb",
+      "expr": "(n + 1) * (n + 1) == 1 * n * n + 2 * n + 1",
+      "status": "verified",
+      "cert": {
+        "schema": 1,
+        "status": "verified",
+        "expression": "(n + 1) * (n + 1) == 1 * n * n + 2 * n + 1",
+        "target": "∀ n : Nat, (((n + (1 : Nat)) * (n + (1 : Nat))) = (((((1 : Nat) * n) * n) + ((2 : Nat) * n)) + (1 : Nat)))",
+        "target_hash": "a3fe069b6b6f13918a5cc05cb97cb7078b86e22984e0fc3b873dbe233938679e",
+        "proof": {
+          "tactic": "grind"
+        },
+        "source": "import Std\nset_option autoImplicit false\ntheorem result : ∀ n : Nat, (((n + (1 : Nat)) * (n + (1 : Nat))) = (((((1 : Nat) * n) * n) + ((2 : Nat) * n)) + (1 : Nat))) := by\n  intro n\n  grind\nexample : ∀ n : Nat, (((n + (1 : Nat)) * (n + (1 : Nat))) = (((((1 : Nat) * n) * n) + ((2 : Nat) * n)) + (1 : Nat))) := result\n#print axioms result\n",
+        "source_hash": "3a80d4bac5e60c3e575b899da95362cc4ef085dc1805236e2e26ab80ba4698e6",
+        "toolchain": "leanprover/lean4:v4.33.1",
+        "compiler": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+        "git_commit": "ca09ba110d6b6ed8dd2578b5f9c8c1f200db193c",
+        "allowed_axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "clean_runs": [
+          "'result' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'result' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ]
+      }
+    }
+  ],
+  "routes": [
+    {
+      "id": 1,
+      "parent": 1,
+      "kind": "candidate-3a80d4bac5e60c3e",
+      "status": "closed",
+      "children": []
+    }
+  ],
+  "tasks": [
+    {
+      "id": 1,
+      "mission": "f878a19d9a154ddb",
+      "claim": 1,
+      "stage": "plan",
+      "route": 0,
+      "status": "queued",
+      "priority": 1.0,
+      "token": null,
+      "expiry": null,
+      "tries": 0
+    },
+    {
+      "id": 2,
+      "mission": "f878a19d9a154ddb",
+      "claim": 1,
+      "stage": "review",
+      "route": 1,
+      "status": "completed",
+      "priority": 3.0,
+      "token": null,
+      "expiry": null,
+      "tries": 1
+    },
+    {
+      "id": 3,
+      "mission": "f878a19d9a154ddb",
+      "claim": 1,
+      "stage": "solve",
+      "route": 1,
+      "status": "completed",
+      "priority": 2.0,
+      "token": null,
+      "expiry": null,
+      "tries": 1
+    }
+  ],
+  "attempts": [
+    {
+      "token": "a1d467b3cfde497e8a6b7ba2d5c1e7c4",
+      "task": 2,
+      "start": 1796221012.4952059,
+      "end": 1796221012.5180135,
+      "result": "completed",
+      "detail": "{\"review\": \"keep\"}",
+      "usage": "unknown"
+    },
+    {
+      "token": "e068c1c1926647ba858c28d990a0fd2c",
+      "task": 3,
+      "start": 1796221012.519602,
+      "end": 1796221015.5116653,
+      "result": "completed",
+      "detail": "{\"source_hash\": \"3a80d4bac5e60c3e575b899da95362cc4ef085dc1805236e2e26ab80ba4698e6\", \"proof\": {\"tactic\": \"grind\"}}",
+      "usage": "unknown"
+    }
+  ],
+  "events": [
+    {
+      "seq": 1,
+      "mission": "f878a19d9a154ddb",
+      "time": 1796221010.0605977,
+      "kind": "claim.open",
+      "payload": "{\"claim\": 1, \"expr\": \"(n + 1) * (n + 1) == 1 * n * n + 2 * n + 1\"}"
+    },
+    {
+      "seq": 2,
+      "mission": "f878a19d9a154ddb",
+      "time": 1796221010.0606756,
+      "kind": "queued",
+      "payload": "{\"task\": 1, \"claim\": 1, \"stage\": \"plan\"}"
+    },
+    {
+      "seq": 3,
+      "mission": "f878a19d9a154ddb",
+      "time": 1796221010.060704,
+      "kind": "created",
+      "payload": "{\"root\": 1, \"budget\": 32, \"adapter\": \"local\"}"
+    },
+    {
+      "seq": 4,
+      "mission": "f878a19d9a154ddb",
+      "time": 1796221010.0660057,
+      "kind": "conjectured",
+      "payload": "{\"method\": \"finite differences\", \"samples\": [1, 4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144, 169, 196, 225, 256, 289, 324, 361, 400, 441, 484, 529, 576, 625, 676, 729, 784, 841, 900, 961, 1024], \"coefficients\": [1, 2, 1]}"
+    },
+    {
+      "seq": 5,
+      "mission": "f878a19d9a154ddb",
+      "time": 1796221012.1170902,
+      "kind": "evidence",
+      "payload": "{\"url\": \"https://github.com/leanprover/lean4/tree/819816b2e0a3bf405af45ae5c7af2491d8f5bee6/src/Init/Data/Nat\", \"locator\": \"Lean declaration Nat.add_mul via #check\", \"excerpt\": \"Nat.add_mul\", \"sha256\": \"dbc89451fc22b53531a6117a1caa9865959ad040c3ccd11507d1a35f8e64e2c9\", \"method\": \"operator transcription\"}"
+    },
+    {
+      "seq": 6,
+      "mission": "f878a19d9a154ddb",
+      "time": 1796221012.3248951,
+      "kind": "route.proposed",
+      "payload": "{\"route\": 1, \"children\": []}"
+    },
+    {
+      "seq": 7,
+      "mission": "f878a19d9a154ddb",
+      "time": 1796221012.324954,
+      "kind": "queued",
+      "payload": "{\"task\": 2, \"claim\": 1, \"stage\": \"review\"}"
+    },
+    {
+      "seq": 8,
+      "mission": "f878a19d9a154ddb",
+      "time": 1796221012.3250244,
+      "kind": "candidate.submitted",
+      "payload": "{\"claim\": 1, \"route\": 1, \"origin\": \"operator\", \"fingerprint\": \"3a80d4bac5e60c3e575b899da95362cc4ef085dc1805236e2e26ab80ba4698e6\"}"
+    },
+    {
+      "seq": 9,
+      "mission": "f878a19d9a154ddb",
+      "time": 1796221012.4955108,
+      "kind": "leased",
+      "payload": "{\"task\": 2, \"token\": \"a1d467b3cfde497e8a6b7ba2d5c1e7c4\"}"
+    },
+    {
+      "seq": 10,
+      "mission": "f878a19d9a154ddb",
+      "time": 1796221012.4955487,
+      "kind": "running",
+      "payload": "{\"task\": 2}"
+    },
+    {
+      "seq": 11,
+      "mission": "f878a19d9a154ddb",
+      "time": 1796221012.51805,
+      "kind": "completed",
+      "payload": "{\"task\": 2, \"status\": \"completed\", \"detail\": {\"review\": \"keep\"}}"
+    },
+    {
+      "seq": 12,
+      "mission": "f878a19d9a154ddb",
+      "time": 1796221012.5180802,
+      "kind": "route.active",
+      "payload": "{\"route\": 1}"
+    },
+    {
+      "seq": 13,
+      "mission": "f878a19d9a154ddb",
+      "time": 1796221012.5181286,
+      "kind": "queued",
+      "payload": "{\"task\": 3, \"claim\": 1, \"stage\": \"solve\"}"
+    },
+    {
+      "seq": 14,
+      "mission": "f878a19d9a154ddb",
+      "time": 1796221012.5197365,
+      "kind": "leased",
+      "payload": "{\"task\": 3, \"token\": \"e068c1c1926647ba858c28d990a0fd2c\"}"
+    },
+    {
+      "seq": 15,
+      "mission": "f878a19d9a154ddb",
+      "time": 1796221012.5197566,
+      "kind": "running",
+      "payload": "{\"task\": 3}"
+    },
+    {
+      "seq": 16,
+      "mission": "f878a19d9a154ddb",
+      "time": 1796221015.5117414,
+      "kind": "completed",
+      "payload": "{\"task\": 3, \"status\": \"completed\", \"detail\": {\"source_hash\": \"3a80d4bac5e60c3e575b899da95362cc4ef085dc1805236e2e26ab80ba4698e6\", \"proof\": {\"tactic\": \"grind\"}}}"
+    },
+    {
+      "seq": 17,
+      "mission": "f878a19d9a154ddb",
+      "time": 1796221015.5118854,
+      "kind": "route.closed",
+      "payload": "{\"route\": 1}"
+    },
+    {
+      "seq": 18,
+      "mission": "f878a19d9a154ddb",
+      "time": 1796221015.5119028,
+      "kind": "claim.verified",
+      "payload": "{\"claim\": 1, \"source_hash\": \"3a80d4bac5e60c3e575b899da95362cc4ef085dc1805236e2e26ab80ba4698e6\"}"
+    }
+  ]
+}

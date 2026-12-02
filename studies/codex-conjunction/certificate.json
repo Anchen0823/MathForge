@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "status": "verified",
+  "expression": "n + 0 == n and n < n + 1",
+  "target": "∀ n : Nat, (((n + (0 : Nat)) = n) ∧ (n < (n + (1 : Nat))))",
+  "target_hash": "b5cb6f34091f2038bdcf667147e46356d30bb50af208c62f30db56bdb2e51afc",
+  "proof": {
+    "parts": [
+      {
+        "tactic": "rfl"
+      },
+      {
+        "tactic": "omega"
+      }
+    ]
+  },
+  "source": "import Std\nset_option autoImplicit false\ntheorem result_0 : ∀ n : Nat, ((n + (0 : Nat)) = n) := by\n  intro n\n  rfl\ntheorem result_1 : ∀ n : Nat, (n < (n + (1 : Nat))) := by\n  intro n\n  omega\ntheorem result_bridge (h0 : ∀ n : Nat, ((n + (0 : Nat)) = n)) (h1 : ∀ n : Nat, (n < (n + (1 : Nat)))) : ∀ n : Nat, (((n + (0 : Nat)) = n) ∧ (n < (n + (1 : Nat)))) := fun n => ⟨h0 n, h1 n⟩\ntheorem result : ∀ n : Nat, (((n + (0 : Nat)) = n) ∧ (n < (n + (1 : Nat)))) := result_bridge result_0 result_1\nexample : ∀ n : Nat, (((n + (0 : Nat)) = n) ∧ (n < (n + (1 : Nat)))) := result\n#print axioms result\n",
+  "source_hash": "482a761cbc69c11e19824353742f1ca2f39ec735ddb302af336e757390775aa8",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "compiler": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "git_commit": "87a8205600badcbc282ad9df12d746cab0f2c245",
+  "verifier_sha256": "4691b8a148891891dbd344e6d9ddb320cdd6ff4d51bd9782361838fd24b4589a",
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "axioms": [
+    "Quot.sound",
+    "propext"
+  ],
+  "clean_runs": [
+    "'result' depends on axioms: [propext, Quot.sound]",
+    "'result' depends on axioms: [propext, Quot.sound]"
+  ]
+}
