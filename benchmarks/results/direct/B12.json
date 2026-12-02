@@ -1,0 +1,225 @@
+{
+  "mission": {
+    "id": "459258425cac407a",
+    "title": "平方单调",
+    "root": 12,
+    "stopped": 0,
+    "adapter": "direct",
+    "proposal": null,
+    "budget": 16,
+    "spent": 3
+  },
+  "claims": [
+    {
+      "id": 12,
+      "mission": "459258425cac407a",
+      "expr": "n * n <= (n + 1) * (n + 1)",
+      "status": "blocked",
+      "cert": null
+    }
+  ],
+  "routes": [
+    {
+      "id": 12,
+      "parent": 12,
+      "kind": "direct",
+      "status": "blocked",
+      "children": []
+    }
+  ],
+  "tasks": [
+    {
+      "id": 34,
+      "mission": "459258425cac407a",
+      "claim": 12,
+      "stage": "plan",
+      "route": 0,
+      "status": "completed",
+      "priority": 1.0,
+      "token": null,
+      "expiry": null,
+      "tries": 1
+    },
+    {
+      "id": 35,
+      "mission": "459258425cac407a",
+      "claim": 12,
+      "stage": "review",
+      "route": 12,
+      "status": "completed",
+      "priority": 3.0,
+      "token": null,
+      "expiry": null,
+      "tries": 1
+    },
+    {
+      "id": 36,
+      "mission": "459258425cac407a",
+      "claim": 12,
+      "stage": "solve",
+      "route": 12,
+      "status": "failed",
+      "priority": 2.0,
+      "token": null,
+      "expiry": null,
+      "tries": 1
+    }
+  ],
+  "attempts": [
+    {
+      "token": "9a4459a092ea4b70a26f2143edf6f118",
+      "task": 34,
+      "start": 1796220138.7328176,
+      "end": 1796220138.7417252,
+      "result": "completed",
+      "detail": "{\"route\": \"direct\"}",
+      "usage": "unknown"
+    },
+    {
+      "token": "c0ebc1d160fb4568a4336bce8029351b",
+      "task": 35,
+      "start": 1796220138.743535,
+      "end": 1796220138.7485447,
+      "result": "completed",
+      "detail": "{\"review\": \"keep\"}",
+      "usage": "unknown"
+    },
+    {
+      "token": "b6a75fa8c2f44f42a62324e4e93406d5",
+      "task": 36,
+      "start": 1796220138.7504401,
+      "end": 1796220140.654916,
+      "result": "candidate_rejected",
+      "detail": "{\"reason\": \"Proof.lean:5:2: error: `simp` made no progress\\n'result' depends on axioms: [sorryAx]\\n\"}",
+      "usage": "unknown"
+    }
+  ],
+  "events": [
+    {
+      "seq": 199,
+      "mission": "459258425cac407a",
+      "time": 1796220138.7311857,
+      "kind": "claim.open",
+      "payload": "{\"claim\": 12, \"expr\": \"n * n <= (n + 1) * (n + 1)\"}"
+    },
+    {
+      "seq": 200,
+      "mission": "459258425cac407a",
+      "time": 1796220138.7312405,
+      "kind": "queued",
+      "payload": "{\"task\": 34, \"claim\": 12, \"stage\": \"plan\"}"
+    },
+    {
+      "seq": 201,
+      "mission": "459258425cac407a",
+      "time": 1796220138.7312577,
+      "kind": "created",
+      "payload": "{\"root\": 12, \"budget\": 16, \"adapter\": \"direct\"}"
+    },
+    {
+      "seq": 202,
+      "mission": "459258425cac407a",
+      "time": 1796220138.7330232,
+      "kind": "leased",
+      "payload": "{\"task\": 34, \"token\": \"9a4459a092ea4b70a26f2143edf6f118\"}"
+    },
+    {
+      "seq": 203,
+      "mission": "459258425cac407a",
+      "time": 1796220138.7330532,
+      "kind": "running",
+      "payload": "{\"task\": 34}"
+    },
+    {
+      "seq": 204,
+      "mission": "459258425cac407a",
+      "time": 1796220138.7417815,
+      "kind": "completed",
+      "payload": "{\"task\": 34, \"status\": \"completed\", \"detail\": {\"route\": \"direct\"}}"
+    },
+    {
+      "seq": 205,
+      "mission": "459258425cac407a",
+      "time": 1796220138.7418604,
+      "kind": "route.proposed",
+      "payload": "{\"route\": 12, \"children\": []}"
+    },
+    {
+      "seq": 206,
+      "mission": "459258425cac407a",
+      "time": 1796220138.741902,
+      "kind": "queued",
+      "payload": "{\"task\": 35, \"claim\": 12, \"stage\": \"review\"}"
+    },
+    {
+      "seq": 207,
+      "mission": "459258425cac407a",
+      "time": 1796220138.7437134,
+      "kind": "leased",
+      "payload": "{\"task\": 35, \"token\": \"c0ebc1d160fb4568a4336bce8029351b\"}"
+    },
+    {
+      "seq": 208,
+      "mission": "459258425cac407a",
+      "time": 1796220138.7437515,
+      "kind": "running",
+      "payload": "{\"task\": 35}"
+    },
+    {
+      "seq": 209,
+      "mission": "459258425cac407a",
+      "time": 1796220138.7486126,
+      "kind": "completed",
+      "payload": "{\"task\": 35, \"status\": \"completed\", \"detail\": {\"review\": \"keep\"}}"
+    },
+    {
+      "seq": 210,
+      "mission": "459258425cac407a",
+      "time": 1796220138.7486603,
+      "kind": "route.active",
+      "payload": "{\"route\": 12}"
+    },
+    {
+      "seq": 211,
+      "mission": "459258425cac407a",
+      "time": 1796220138.748715,
+      "kind": "queued",
+      "payload": "{\"task\": 36, \"claim\": 12, \"stage\": \"solve\"}"
+    },
+    {
+      "seq": 212,
+      "mission": "459258425cac407a",
+      "time": 1796220138.7507346,
+      "kind": "leased",
+      "payload": "{\"task\": 36, \"token\": \"b6a75fa8c2f44f42a62324e4e93406d5\"}"
+    },
+    {
+      "seq": 213,
+      "mission": "459258425cac407a",
+      "time": 1796220138.7507977,
+      "kind": "running",
+      "payload": "{\"task\": 36}"
+    },
+    {
+      "seq": 214,
+      "mission": "459258425cac407a",
+      "time": 1796220140.6550138,
+      "kind": "candidate_rejected",
+      "payload": "{\"task\": 36, \"status\": \"failed\", \"detail\": {\"reason\": \"Proof.lean:5:2: error: `simp` made no progress\\n'result' depends on axioms: [sorryAx]\\n\"}}"
+    },
+    {
+      "seq": 215,
+      "mission": "459258425cac407a",
+      "time": 1796220140.655144,
+      "kind": "route.blocked",
+      "payload": "{\"route\": 12}"
+    },
+    {
+      "seq": 216,
+      "mission": "459258425cac407a",
+      "time": 1796220140.6553066,
+      "kind": "claim.blocked",
+      "payload": "{\"claim\": 12}"
+    }
+  ]
+}

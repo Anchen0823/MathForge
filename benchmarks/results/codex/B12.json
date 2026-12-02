@@ -1,0 +1,230 @@
+{
+  "mission": {
+    "id": "0ff8fd1835a24cd1",
+    "title": "平方单调",
+    "root": 14,
+    "stopped": 0,
+    "adapter": "replay",
+    "proposal": {
+      "route": "direct",
+      "review": "keep",
+      "tactic": "simp_mul",
+      "parts": []
+    },
+    "budget": 16,
+    "spent": 3
+  },
+  "claims": [
+    {
+      "id": 14,
+      "mission": "0ff8fd1835a24cd1",
+      "expr": "n * n <= (n + 1) * (n + 1)",
+      "status": "blocked",
+      "cert": null
+    }
+  ],
+  "routes": [
+    {
+      "id": 16,
+      "parent": 14,
+      "kind": "direct",
+      "status": "blocked",
+      "children": []
+    }
+  ],
+  "tasks": [
+    {
+      "id": 40,
+      "mission": "0ff8fd1835a24cd1",
+      "claim": 14,
+      "stage": "plan",
+      "route": 0,
+      "status": "completed",
+      "priority": 1.0,
+      "token": null,
+      "expiry": null,
+      "tries": 1
+    },
+    {
+      "id": 41,
+      "mission": "0ff8fd1835a24cd1",
+      "claim": 14,
+      "stage": "review",
+      "route": 16,
+      "status": "completed",
+      "priority": 3.0,
+      "token": null,
+      "expiry": null,
+      "tries": 1
+    },
+    {
+      "id": 42,
+      "mission": "0ff8fd1835a24cd1",
+      "claim": 14,
+      "stage": "solve",
+      "route": 16,
+      "status": "failed",
+      "priority": 2.0,
+      "token": null,
+      "expiry": null,
+      "tries": 1
+    }
+  ],
+  "attempts": [
+    {
+      "token": "20a3f524ec0a40309fa0da59412da4aa",
+      "task": 40,
+      "start": 1796220140.394915,
+      "end": 1796220140.4014714,
+      "result": "completed",
+      "detail": "{\"route\": \"direct\"}",
+      "usage": "unknown"
+    },
+    {
+      "token": "fc142f5be8aa4b3b8367592863b615e7",
+      "task": 41,
+      "start": 1796220140.4032025,
+      "end": 1796220140.408336,
+      "result": "completed",
+      "detail": "{\"review\": \"keep\"}",
+      "usage": "unknown"
+    },
+    {
+      "token": "352d01256c914c48b33489c4f092d134",
+      "task": 42,
+      "start": 1796220140.4100828,
+      "end": 1796220142.2027009,
+      "result": "candidate_rejected",
+      "detail": "{\"reason\": \"Proof.lean:3:79: error: unsolved goals\\nn : Nat\\n⊢ n * n ≤ n * n + n + (n + 1)\\nProof.lean:5:35: warning: This simp argument is unused:\\n  Nat.add_mul\\n\\nHint: Omit it from the simp argument list.\\n  [apply] simp [Nat.mul_comm, Nat.mul_add]\\n\\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\\n'result' depends on axioms: [sorryAx]\\n\"}",
+      "usage": "unknown"
+    }
+  ],
+  "events": [
+    {
+      "seq": 235,
+      "mission": "0ff8fd1835a24cd1",
+      "time": 1796220140.3933463,
+      "kind": "claim.open",
+      "payload": "{\"claim\": 14, \"expr\": \"n * n <= (n + 1) * (n + 1)\"}"
+    },
+    {
+      "seq": 236,
+      "mission": "0ff8fd1835a24cd1",
+      "time": 1796220140.3933914,
+      "kind": "queued",
+      "payload": "{\"task\": 40, \"claim\": 14, \"stage\": \"plan\"}"
+    },
+    {
+      "seq": 237,
+      "mission": "0ff8fd1835a24cd1",
+      "time": 1796220140.3934066,
+      "kind": "created",
+      "payload": "{\"root\": 14, \"budget\": 16, \"adapter\": \"replay\"}"
+    },
+    {
+      "seq": 238,
+      "mission": "0ff8fd1835a24cd1",
+      "time": 1796220140.3950493,
+      "kind": "leased",
+      "payload": "{\"task\": 40, \"token\": \"20a3f524ec0a40309fa0da59412da4aa\"}"
+    },
+    {
+      "seq": 239,
+      "mission": "0ff8fd1835a24cd1",
+      "time": 1796220140.3950691,
+      "kind": "running",
+      "payload": "{\"task\": 40}"
+    },
+    {
+      "seq": 240,
+      "mission": "0ff8fd1835a24cd1",
+      "time": 1796220140.4015195,
+      "kind": "completed",
+      "payload": "{\"task\": 40, \"status\": \"completed\", \"detail\": {\"route\": \"direct\"}}"
+    },
+    {
+      "seq": 241,
+      "mission": "0ff8fd1835a24cd1",
+      "time": 1796220140.4015894,
+      "kind": "route.proposed",
+      "payload": "{\"route\": 16, \"children\": []}"
+    },
+    {
+      "seq": 242,
+      "mission": "0ff8fd1835a24cd1",
+      "time": 1796220140.4016256,
+      "kind": "queued",
+      "payload": "{\"task\": 41, \"claim\": 14, \"stage\": \"review\"}"
+    },
+    {
+      "seq": 243,
+      "mission": "0ff8fd1835a24cd1",
+      "time": 1796220140.4033384,
+      "kind": "leased",
+      "payload": "{\"task\": 41, \"token\": \"fc142f5be8aa4b3b8367592863b615e7\"}"
+    },
+    {
+      "seq": 244,
+      "mission": "0ff8fd1835a24cd1",
+      "time": 1796220140.4033709,
+      "kind": "running",
+      "payload": "{\"task\": 41}"
+    },
+    {
+      "seq": 245,
+      "mission": "0ff8fd1835a24cd1",
+      "time": 1796220140.408403,
+      "kind": "completed",
+      "payload": "{\"task\": 41, \"status\": \"completed\", \"detail\": {\"review\": \"keep\"}}"
+    },
+    {
+      "seq": 246,
+      "mission": "0ff8fd1835a24cd1",
+      "time": 1796220140.4084504,
+      "kind": "route.active",
+      "payload": "{\"route\": 16}"
+    },
+    {
+      "seq": 247,
+      "mission": "0ff8fd1835a24cd1",
+      "time": 1796220140.408512,
+      "kind": "queued",
+      "payload": "{\"task\": 42, \"claim\": 14, \"stage\": \"solve\"}"
+    },
+    {
+      "seq": 248,
+      "mission": "0ff8fd1835a24cd1",
+      "time": 1796220140.4102485,
+      "kind": "leased",
+      "payload": "{\"task\": 42, \"token\": \"352d01256c914c48b33489c4f092d134\"}"
+    },
+    {
+      "seq": 249,
+      "mission": "0ff8fd1835a24cd1",
+      "time": 1796220140.4102783,
+      "kind": "running",
+      "payload": "{\"task\": 42}"
+    },
+    {
+      "seq": 250,
+      "mission": "0ff8fd1835a24cd1",
+      "time": 1796220142.2027783,
+      "kind": "candidate_rejected",
+      "payload": "{\"task\": 42, \"status\": \"failed\", \"detail\": {\"reason\": \"Proof.lean:3:79: error: unsolved goals\\nn : Nat\\n⊢ n * n ≤ n * n + n + (n + 1)\\nProof.lean:5:35: warning: This simp argument is unused:\\n  Nat.add_mul\\n\\nHint: Omit it from the simp argument list.\\n  [apply] simp [Nat.mul_comm, Nat.mul_add]\\n\\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\\n'result' depends on axioms: [sorryAx]\\n\"}}"
+    },
+    {
+      "seq": 251,
+      "mission": "0ff8fd1835a24cd1",
+      "time": 1796220142.202836,
+      "kind": "route.blocked",
+      "payload": "{\"route\": 16}"
+    },
+    {
+      "seq": 252,
+      "mission": "0ff8fd1835a24cd1",
+      "time": 1796220142.2029293,
+      "kind": "claim.blocked",
+      "payload": "{\"claim\": 14}"
+    }
+  ]
+}
