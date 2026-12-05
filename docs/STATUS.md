@@ -1,4 +1,8 @@
 # 开发状态
+## Formalpedia 外部定理检索
+
+`find-external` 使用固定版本的 Formalpedia FTS CLI，检索结果只作为候选元数据返回。Linux 上用 `e39bfbad050600f60840a32f1d63f7925a865883` 处理公开快照 `cb5b299835d3e9e67d8d84cb66eab7343baa9e17` 的单分片，共 19,926 条索引记录、约 30 MB 数据库。检索首位为 `FamousTheorems.euler_four_square_identity`，检索前后的任务快照相同。记录出处后，现有 Lean 4.33.1 验证器在 `Std` 下两次证明其自然数特例，审计得到 `Classical.choice`、`Quot.sound`、`propext`。另行运行的复验通过，修改特例常数后的候选被拒绝。20 项回归通过，手工验收环境为 Linux。Windows 配置步骤见 [本地研究工作台](WORKBENCH.md#formalpedia-外部定理检索)。
+
 ## 最新接力
 
 Phase 0、1 的公开 PR 1 已合并。后续迭代实现并测试了 Phase 2 调度、Phase 3 工作台、Phase 4 本地研究工具及 Phase 5 的首个已知结果复现。16 项自动化测试通过。自动任务输入限于受控的一元自然数语言，使用 Std；另有真实 Mathlib 的固定题面复现。通用 Lean/Mathlib 题面、外部数学工程接入与独立盲测集可在此基础上扩展。

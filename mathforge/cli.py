@@ -8,6 +8,7 @@ import time
 
 from .engine import run_mission
 from .archive import check, check_packet, export
+from .formalpedia import DEFAULT_ENV, search as search_formalpedia
 from .report import graph, markdown, status
 from .research import library, priority, reopen, submit
 from .store import Store
@@ -29,6 +30,12 @@ def parser():
     matches = commands.add_parser("find-lemma")
     matches.add_argument("query")
     matches.add_argument("--limit",type=int,default=12)
+    external = commands.add_parser("find-external", help="Search an optional Formalpedia FTS index")
+    external.add_argument("query")
+    external.add_argument("--fp-script", type=Path, required=True)
+    external.add_argument("--fp-data", type=Path, required=True)
+    external.add_argument("--env", default=DEFAULT_ENV)
+    external.add_argument("--limit", type=int, default=5)
     probe = commands.add_parser("inspect-goal")
     probe.add_argument("expression")
     probe.add_argument("--tactic")
@@ -73,6 +80,8 @@ def parser():
 
 def dispatch(store, a):
     cmd = a.cmd
+    if cmd == "find-external":
+        return search_formalpedia(a.query, script=a.fp_script, data=a.fp_data, env=a.env, limit=a.limit)
     if cmd == "init":
         return str(store.path)
     if cmd == "mission":
@@ -140,7 +149,7 @@ def main():
     if hasattr(sys.stdout,"reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
     a = parser().parse_args()
-    store = Store(a.workspace)
+    store = None if a.cmd == "find-external" else Store(a.workspace)
     try:
         result = dispatch(store,a)
         print(result if isinstance(result,str) else json.dumps(result,ensure_ascii=True,indent=2))
@@ -148,5 +157,6 @@ def main():
         print(str(exc),file=sys.stderr)
         return 1
     finally:
-        store.db.close()
+        if store is not None:
+            store.db.close()
     return 0
