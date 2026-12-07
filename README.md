@@ -64,4 +64,5 @@ python -m benchmarks.run --mode direct --workspace workspace/baseline --out work
 - [任务看板](docs/BOARD.md)
 - [完整规格](PROJECT_PLAN.md)
 - [本地工作台与研究工具](docs/WORKBENCH.md)
+- [Formalpedia 外部定理检索与 Windows 配置](docs/WORKBENCH.md#formalpedia-外部定理检索)
 - [真实实验和配对消融](docs/EXPERIMENTS.md)
